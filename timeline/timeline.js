@@ -1,6 +1,7 @@
 /*
   What the timeline adds to ../text.js and ../projects.js: groups, importance and the words of the interface.
   Projects are not here: add them in ../projects.js.
+  Places lived in are in ../places.js.
 
   side         "above" or "below" the year line; above it, the first group here sits closest to the line
   color        a colour name from style.css
@@ -21,20 +22,6 @@ const GROUPS = [
 /* Group of each project "category" in projects.js; any other category goes in "projects". */
 const CATEGORY_GROUP = { internship: "work", content: "content", tft: "tft" };
 
-/* until: true means the last month is the month it stopped, not a full month. */
-const PLACES = [
-  { id: "france-1999", year: "1999/2001-07", title: { en: "France (Paris)", fr: "France (Paris)", ja: "フランス（パリ）" } },
-  { id: "japan", year: "2001-07/2005-07", title: { en: "Japan (Tokyo)", fr: "Japon (Tokyo)", ja: "日本（東京）" } },
-  { id: "usa-new-york", year: "2005-07/2009-07", title: { en: "United States (New York)", fr: "États-Unis (New York)", ja: "アメリカ（ニューヨーク）" } },
-  { id: "france-2009", year: "2009-07/2012-07", title: { en: "France (Saint-Germain-en-Laye)", fr: "France (Saint-Germain-en-Laye)", ja: "フランス（サン＝ジェルマン＝アン＝レー）" } },
-  { id: "usa-maryland", year: "2012-07/2015-07", title: { en: "United States (Bethesda, Maryland)", fr: "États-Unis (Bethesda, Maryland)", ja: "アメリカ（メリーランド州ベセスダ）" } },
-  { id: "france-2015", year: "2015-07/2017-09", title: { en: "France (Saint-Germain-en-Laye)", fr: "France (Saint-Germain-en-Laye)", ja: "フランス（サン＝ジェルマン＝アン＝レー）" } },
-  { id: "uk-london", year: "2017-09/2020-03", title: { en: "United Kingdom (London)", fr: "Royaume-Uni (Londres)", ja: "イギリス（ロンドン）" } },
-  { id: "france-2020", year: "2020-03/2021-09", title: { en: "France (Saint-Germain-en-Laye)", fr: "France (Saint-Germain-en-Laye)", ja: "フランス（サン＝ジェルマン＝アン＝レー）" } },
-  { id: "uk-aberdeen", year: "2021-09/2023-11", title: { en: "United Kingdom (Aberdeen)", fr: "Royaume-Uni (Aberdeen)", ja: "イギリス（アバディーン）" } },
-  { id: "france-2023", year: "2023-11/", title: { en: "France (Paris)", fr: "France (Paris)", ja: "フランス（パリ）" } },
-].map((place) => ({ ...place, until: true }));
-
 /* approx: the years are approximate. dot: one moment in a year whose month is not known. */
 const HOBBIES = [
   { id: "lego", year: "2003/2009", approx: true, until: true, title: { en: "Lego obsession", fr: "Passion Lego", ja: "レゴに夢中" }, description: { en: "My first big obsession.", fr: "Ma première grande passion.", ja: "最初に夢中になったものです。" } },
@@ -47,7 +34,7 @@ const HOBBIES = [
   { id: "athletics", year: "2013-09/2015-07", title: { en: "Cross country, track and field", fr: "Cross-country et athlétisme", ja: "クロスカントリー・陸上競技" }, description: { en: "Cross country and track and field during my high school years in Bethesda.", fr: "Cross-country et athlétisme pendant mes années de lycée à Bethesda.", ja: "ベセスダでの高校時代にクロスカントリーと陸上競技をしていました。" } },
   { id: "ftc", year: "2014-03", title: { en: "2nd in the FTC Maryland qualifiers", fr: "2e aux qualifications FTC du Maryland", ja: "FTCメリーランド州予選2位" }, description: { en: "2nd place in the Maryland qualifiers of FTC (FIRST Tech Challenge), a robotics competition for students.", fr: "2e place aux qualifications du Maryland de la FTC (FIRST Tech Challenge), une compétition de robotique pour élèves.", ja: "学生向けロボット競技会FTC（FIRST Tech Challenge）のメリーランド州予選で2位になりました。" } },
   { id: "black-belt", year: "2014-07", title: { en: "Black belt in judo", fr: "Ceinture noire de judo", ja: "柔道の黒帯を取得" }, description: { en: "Black belt after almost seven years of judo.", fr: "Ceinture noire après presque sept ans de judo.", ja: "柔道を始めて約7年で黒帯を取得しました。" } },
-  { id: "japanese-society", year: "2017-10/2021-06", title: { en: "Japanese Society at Imperial", fr: "Japanese Society d'Imperial", ja: "インペリアルの日本人会" }, description: { en: "Member of the Japanese Society at Imperial College London.", fr: "Membre de la Japanese Society de l'Imperial College London.", ja: "インペリアル・カレッジ・ロンドンのJapanese Societyに所属していました。" } },
+  { id: "japanese-society", year: "2017-10/2021-06", title: { en: "Japanese Society at Imperial", fr: "Japanese Society d'Imperial", ja: "Imperialの日本人会" }, description: { en: "Member of the Japanese Society at Imperial College London.", fr: "Membre de la Japanese Society de l'Imperial College London.", ja: "Imperial College LondonのJapanese Societyに所属していました。" } },
   { id: "long-walks", year: "2017-10/", title: { en: "Long walks (10 km and more)", fr: "Longues marches (10 km et plus)", ja: "10km以上の長距離ウォーキング" }, description: { en: "An obsession that started in London. In 2020 I tried to walk 100 km: my legs gave up at 70 km.", fr: "Une passion née à Londres. En 2020, j'ai tenté une marche de 100 km : mes jambes ont lâché au bout de 70 km.", ja: "ロンドンで始まった趣味です。2020年には100kmウォークに挑戦しましたが、70km地点で足が限界を迎えました。" } },
   { id: "frisbee", year: "2021-09/2023-11", title: { en: "Ultimate frisbee team", fr: "Équipe d'ultimate", ja: "アルティメット（フリスビー）チーム" }, description: { en: "Ultimate frisbee team during my years in Aberdeen.", fr: "Équipe d'ultimate pendant mes années à Aberdeen.", ja: "アバディーン在住中にアルティメットのチームに所属していました。" } },
 ];

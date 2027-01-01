@@ -81,7 +81,10 @@ function resultLine({ parent, result }) {
 }
 const typeOf = (e) => (e.group === "work" ? "" : localized(e.type) ?? "");   // the group already says "Internships"
 function noteOf(e) {
-  if (e.school !== undefined) return TEXT[lang].education[e.school].detail;
+  if (e.school !== undefined) {
+    const { place, detail } = TEXT[lang].education[e.school];
+    return [place, detail].filter(Boolean).join(" · ");
+  }
   if (e.result !== undefined) return resultLine(e);
   return localized(e.description) ?? "";
 }
@@ -508,13 +511,14 @@ function route(event) {
     const x1 = xOf(e.start), x2 = xOf(endOf(e));
     if (!event || x1 < 0 || x2 > W) focusEvent(e); else scrollToSelected = true;
   }
-  document.title = open && id ? `${e ? titleOf(e) : t(open)} | ${NAME}` : NAME;
+  document.title = open && id ? `${e ? titleOf(e) : t(open)} | ${mainName(lang)}` : mainName(lang);
   schedule();
 }
 
+const isEmail = (key) => key.startsWith("email");
 const contactButtons = (keys) => `<div class="links">${keys.map((key) => {
-  const value = CONTACT[key], label = TEXT[lang].contact[key];
-  return value ? `<a class="btn${key === "email" ? " primary" : ""}" href="${esc(key === "email" ? `mailto:${value}` : fromMain(value))}">${esc(label)}</a>` : todo(label);
+  const value = contactValue(key, lang), label = TEXT[lang].contact[key];
+  return value ? `<a class="btn${key === "emailWork" ? " primary" : ""}" href="${esc(isEmail(key) ? `mailto:${value}` : fromMain(value))}">${esc(label)}</a>` : todo(label);
 }).join("")}</div>`;
 const availability = () => `<h3>${esc(TEXT[lang].availableHeading)}</h3><p>${TEXT[lang].available.map((line) => orTodo(line, "item")).join("<br>")}</p>`;
 const highlighted = (text) => esc(text).split("**").map((part, i) => (i % 2 ? `<b>${part}</b>` : part)).join("");
@@ -523,9 +527,9 @@ const skillList = (rows) => rows.map(({ title, items }) => `<p class="skill"><b>
 const viewBody = {
   about: () => `<div>${TEXT[lang].bio.map((line) => `<p>${highlighted(line)}</p>`).join("")}</div>
     <h3>${esc(TEXT[lang].servicesHeading)}</h3>${skillList(TEXT[lang].services)}
-    ${availability()}${contactButtons(["email", "cv", "github"])}`,
+    ${availability()}${contactButtons(["emailWork", "cv", "github"])}`,
   skills: () => skillList(TEXT[lang].skills),
-  contact: () => `<p>${esc(CONTACT.email)}</p>${contactButtons(Object.keys(CONTACT))}${availability()}`,
+  contact: () => `<p>${Object.keys(CONTACT).filter(isEmail).map((key) => `<b>${esc(TEXT[lang].contact[key])}</b><br>${esc(CONTACT[key])}`).join("<br>")}</p>${contactButtons(Object.keys(CONTACT))}${availability()}`,
 };
 
 function eventBody(e) {
@@ -862,7 +866,7 @@ reducedMotion.addEventListener("change", rotateCurrently);
 function writePage() {
   document.documentElement.lang = lang;
   document.querySelector('meta[name="description"]').content = TEXT[lang].metaDescription;
-  $("name").textContent = lang === "ja" && JAPANESE_NAME ? `${NAME}（${JAPANESE_NAME}）` : NAME;
+  $("name").textContent = !JAPANESE_NAME ? NAME : lang === "ja" ? `${JAPANESE_NAME}（${NAME}）` : `${NAME} (${JAPANESE_NAME})`;
   $("sub").textContent = `${TEXT[lang].aka} · ${TEXT[lang].roles}`;
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
   for (const node of document.querySelectorAll("[data-l]")) node.setAttribute("aria-label", t(node.dataset.l));

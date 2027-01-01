@@ -8,20 +8,31 @@ const NAME = "Rémi Paillaud-Iwabuchi";
 /* Shown under the name on the Japanese page. */
 const JAPANESE_NAME = "岩渕怜深";
 
-/* Same in every language. cv is a link or a file name, such as "cv.pdf". */
+/* The same name with its reading, shown once: above the big name on the Japanese page. */
+const JAPANESE_NAME_READING = [["岩渕", "いわぶち"], ["怜深", "れみ"]];
+
+/* The main name in a language: 岩渕怜深 in Japanese. */
+const mainName = (language) => (language === "ja" && JAPANESE_NAME ? JAPANESE_NAME : NAME);
+
+/* Same in every language, except cv: one file (or link) per language. */
 const CONTACT = {
-  email: "remi.tft@gmail.com",
+  emailWork: "remi.paillaud@gmail.com",
+  emailTft: "remi.tft@gmail.com",
   github: "https://github.com/remispi",
   twitch: "https://www.twitch.tv/justremikun",
   youtube: "https://www.youtube.com/@JustRemikun",
   youtubeJapanese: "https://www.youtube.com/@remikun",
-  cv: "cv.pdf",
+  cv: { en: "cv.pdf", fr: "cv-fr.pdf", ja: "cv-ja.pdf" },
 };
+
+/* The value to use for a language, such as the French CV on the French page. */
+const contactValue = (key, language) =>
+  typeof CONTACT[key] === "object" ? CONTACT[key][language] : CONTACT[key];
 
 const TEXT = {
   en: {
     metaDescription: "Portfolio of Rémi Paillaud-Iwabuchi, aka JustRemikun: computer science, streaming and creative work.",
-    aka: "aka JustRemikun",
+    aka: "aka JustRemikun, remi.spi",
     roles: "computer scientist / streamer / creator",
     languageSwitch: "Language",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -44,30 +55,30 @@ const TEXT = {
     aboutHeading: "About",
     bio: [
       "Hi, I'm Rémi.",
-      "I'm a **computer scientist** and a third-year (B3) student in **AI at ECE Paris**.",
-      "I speak French, English and Japanese.",
+      "I'm a **computer scientist** and a third-year (B3) student in **AI at ECE Paris** with a background in **electrical and electronic engineering**.",
+      "I'm a native speaker of **French, English and Japanese**.",
     ],
 
     educationHeading: "Education",
     education: [
-      { years: "2024-09/", school: "ECE Paris", detail: "computing and AI" },
-      { years: "2021-09/2023-11", school: "University of Aberdeen", detail: "electrical and electronic engineering" },
-      { years: "2017-10/2021-06", school: "Imperial College London", detail: "electrical and electronic engineering" },
-      { years: "2015-09/2017-07", school: "Institut Notre-Dame", detail: "Baccalauréat S" },
-      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", detail: "" },
-      { years: "2012-09/2015-07", school: "Japanese School (WJLS)", detail: "" },
-      { years: "2012-09/2013-07", school: "Lycée Rochambeau", detail: "" },
-      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", detail: "" },
-      { years: "2009-09/2010-07", school: "École Bonnenfant", detail: "" },
-      { years: "2005-09/2009-07", school: "Lycée Français de New York", detail: "" },
-      { years: "2001-07/2005-07", school: "Kanamecho Nursery School", detail: "Toshima, Tokyo" },
+      { years: "2024-09/", school: "ECE Paris", place: "Paris, France", detail: "computing and AI", icon: "images/schools/ece.webp" },
+      { years: "2021-09/2023-11", school: "University of Aberdeen", place: "Aberdeen, Scotland, United Kingdom", detail: "electrical and electronic engineering", icon: "images/schools/aberdeen.webp" },
+      { years: "2017-10/2021-06", school: "Imperial College London", place: "London, England, United Kingdom", detail: "electrical and electronic engineering", icon: "images/schools/imperial.webp" },
+      { years: "2015-09/2017-07", school: "Institut Notre-Dame", place: "Saint-Germain-en-Laye, France", detail: "Baccalauréat S", icon: "images/schools/institut-notre-dame.webp" },
+      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", place: "Bethesda, Maryland, United States", detail: "", icon: "images/schools/bethesda-chevy-chase.webp" },
+      { years: "2012-09/2015-07", school: "Japanese School (WJLS)", place: "Bethesda, Maryland, United States", detail: "", icon: "images/schools/wjls.webp" },
+      { years: "2012-09/2013-07", school: "Lycée Rochambeau", place: "Bethesda, Maryland, United States", detail: "", icon: "images/schools/rochambeau.webp" },
+      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", place: "Saint-Germain-en-Laye, France", detail: "", icon: "images/schools/lycee-international.webp" },
+      { years: "2009-09/2010-07", school: "École Bonnenfant", place: "Saint-Germain-en-Laye, France", detail: "" },
+      { years: "2005-09/2009-07", school: "Lycée Français de New York", place: "NYC, New York, United States", detail: "", icon: "images/schools/lfny.webp" },
+      { years: "2001-07/2005-07", school: "Kanamecho Nursery School", place: "Tokyo, Japan", detail: "" },
     ],
 
     servicesHeading: "What I do",
     services: [
       { mark: "</>", title: "Computer science", items: "Full-stack · Web apps · UX/UI · Computer vision" },
       { mark: "►", title: "Content", items: "Twitch · YouTube · Novel writing" },
-      { mark: "Aあ", title: "Languages", items: "French · English · Japanese" },
+      { mark: "Aあ", title: "Languages", items: "French · English · Japanese (all native)" },
     ],
 
     skillsHeading: "Skills",
@@ -82,7 +93,7 @@ const TEXT = {
     availableHeading: "Available",
     available: ["for an internship from April 2027", "for a full-time job from September 2027"],
 
-    contact: { email: "Email", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube (Japanese vlogs)", cv: "CV (PDF)" },
+    contact: { emailWork: "Email (work)", emailTft: "Email (TFT and streaming)", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube (Japanese vlogs)", cv: "CV (PDF)" },
 
     todo: "TODO: ",
     todoLabels: {
@@ -98,7 +109,7 @@ const TEXT = {
 
   fr: {
     metaDescription: "Portfolio de Rémi Paillaud-Iwabuchi, alias JustRemikun : informatique, streaming et création.",
-    aka: "alias JustRemikun",
+    aka: "alias JustRemikun, remi.spi",
     roles: "informatique / streaming / création",
     languageSwitch: "Langue",
     months: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
@@ -121,30 +132,30 @@ const TEXT = {
     aboutHeading: "À propos",
     bio: [
       "Bonjour, moi, c'est Rémi.",
-      "**Scientifique en informatique**, je suis en B3 **IA à l'ECE Paris**.",
-      "Je parle français, anglais et japonais.",
+      "**Scientifique en informatique**, je suis en B3 **IA à l'ECE Paris**, avec un parcours en **génie électrique et électronique**.",
+      "Trilingue, j'ai trois langues maternelles : **le français, l'anglais et le japonais**.",
     ],
 
     educationHeading: "Formation",
     education: [
-      { years: "2024-09/", school: "ECE Paris", detail: "informatique et IA" },
-      { years: "2021-09/2023-11", school: "University of Aberdeen", detail: "génie électrique et électronique" },
-      { years: "2017-10/2021-06", school: "Imperial College London", detail: "génie électrique et électronique" },
-      { years: "2015-09/2017-07", school: "Institut Notre-Dame", detail: "baccalauréat S" },
-      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", detail: "" },
-      { years: "2012-09/2015-07", school: "École japonaise (WJLS)", detail: "" },
-      { years: "2012-09/2013-07", school: "Lycée Rochambeau", detail: "" },
-      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", detail: "" },
-      { years: "2009-09/2010-07", school: "École Bonnenfant", detail: "" },
-      { years: "2005-09/2009-07", school: "Lycée Français de New York", detail: "" },
-      { years: "2001-07/2005-07", school: "École maternelle Kanamecho", detail: "Toshima, Tokyo" },
+      { years: "2024-09/", school: "ECE Paris", place: "Paris, France", detail: "informatique et IA", icon: "images/schools/ece.webp" },
+      { years: "2021-09/2023-11", school: "University of Aberdeen", place: "Aberdeen, Écosse, Royaume-Uni", detail: "génie électrique et électronique", icon: "images/schools/aberdeen.webp" },
+      { years: "2017-10/2021-06", school: "Imperial College London", place: "Londres, Angleterre, Royaume-Uni", detail: "génie électrique et électronique", icon: "images/schools/imperial.webp" },
+      { years: "2015-09/2017-07", school: "Institut Notre-Dame", place: "Saint-Germain-en-Laye, France", detail: "baccalauréat S", icon: "images/schools/institut-notre-dame.webp" },
+      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", place: "Bethesda, Maryland, États-Unis", detail: "", icon: "images/schools/bethesda-chevy-chase.webp" },
+      { years: "2012-09/2015-07", school: "École japonaise (WJLS)", place: "Bethesda, Maryland, États-Unis", detail: "", icon: "images/schools/wjls.webp" },
+      { years: "2012-09/2013-07", school: "Lycée Rochambeau", place: "Bethesda, Maryland, États-Unis", detail: "", icon: "images/schools/rochambeau.webp" },
+      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", place: "Saint-Germain-en-Laye, France", detail: "", icon: "images/schools/lycee-international.webp" },
+      { years: "2009-09/2010-07", school: "École Bonnenfant", place: "Saint-Germain-en-Laye, France", detail: "" },
+      { years: "2005-09/2009-07", school: "Lycée Français de New York", place: "NYC, État de New York, États-Unis", detail: "", icon: "images/schools/lfny.webp" },
+      { years: "2001-07/2005-07", school: "École maternelle Kanamecho", place: "Tokyo, Japon", detail: "" },
     ],
 
     servicesHeading: "Ce que je fais",
     services: [
       { mark: "</>", title: "Informatique", items: "Full-stack · Applis web · UX/UI · Vision par ordinateur" },
       { mark: "►", title: "Création de contenu", items: "Twitch · YouTube · Écriture de roman" },
-      { mark: "Aあ", title: "Langues", items: "Français · Anglais · Japonais" },
+      { mark: "Aあ", title: "Langues", items: "Français · Anglais · Japonais (langues maternelles)" },
     ],
 
     skillsHeading: "Compétences",
@@ -159,7 +170,7 @@ const TEXT = {
     availableHeading: "Disponibilité",
     available: ["pour un stage à partir d'avril 2027", "pour un emploi à temps plein à partir de septembre 2027"],
 
-    contact: { email: "E-mail", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube (vlogs en japonais)", cv: "CV (PDF, en anglais)" },
+    contact: { emailWork: "E-mail (travail)", emailTft: "E-mail (TFT et streaming)", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube (vlogs en japonais)", cv: "CV (PDF)" },
 
     todo: "TODO : ",
     todoLabels: {
@@ -174,8 +185,8 @@ const TEXT = {
   },
 
   ja: {
-    metaDescription: "Rémi Paillaud-Iwabuchi（JustRemikun）のポートフォリオ。コンピュータサイエンス、配信、創作活動をご紹介します。",
-    aka: "活動名：JustRemikun",
+    metaDescription: "岩渕怜深（Rémi Paillaud-Iwabuchi、活動名JustRemikun）のポートフォリオ。コンピュータサイエンス、配信、創作活動をご紹介します。",
+    aka: "活動名：JustRemikun、remi.spi",
     roles: "コンピュータサイエンティスト / 配信者 / クリエイター",
     languageSwitch: "言語",
     months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
@@ -197,31 +208,31 @@ const TEXT = {
 
     aboutHeading: "自己紹介",
     bio: [
-      "はじめまして、Rémiと申します。",
-      "**コンピュータサイエンティスト**として活動しながら、**ECE Paris**の学部3年でAIを専攻しています。",
-      "フランス語・英語・日本語を話します。",
+      "はじめまして、怜深と申します。",
+      "**電気電子工学**を学んだのち、現在は**コンピュータサイエンティスト**として活動しながら、**ECE Paris**の学部3年でAIを専攻しています。",
+      "**フランス語・英語・日本語**の3言語を話せます。",
     ],
 
     educationHeading: "学歴",
     education: [
-      { years: "2024-09/", school: "ECE Paris", detail: "情報工学・AI" },
-      { years: "2021-09/2023-11", school: "アバディーン大学", detail: "電気電子工学" },
-      { years: "2017-10/2021-06", school: "インペリアル・カレッジ・ロンドン", detail: "電気電子工学" },
-      { years: "2015-09/2017-07", school: "Institut Notre-Dame", detail: "バカロレアS（理系）" },
-      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", detail: "" },
-      { years: "2012-09/2015-07", school: "日本語学校（WJLS）", detail: "" },
-      { years: "2012-09/2013-07", school: "Lycée Rochambeau", detail: "" },
-      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", detail: "" },
-      { years: "2009-09/2010-07", school: "École Bonnenfant", detail: "" },
-      { years: "2005-09/2009-07", school: "Lycée Français de New York", detail: "" },
-      { years: "2001-07/2005-07", school: "要町の保育園", detail: "東京都豊島区" },
+      { years: "2024-09/", school: "ECE Paris", place: "フランス・パリ", detail: "情報工学・AI", icon: "images/schools/ece.webp" },
+      { years: "2021-09/2023-11", school: "University of Aberdeen", place: "イギリス・スコットランド・アバディーン", detail: "電気電子工学", icon: "images/schools/aberdeen.webp" },
+      { years: "2017-10/2021-06", school: "Imperial College London", place: "イギリス・イングランド・ロンドン", detail: "電気電子工学", icon: "images/schools/imperial.webp" },
+      { years: "2015-09/2017-07", school: "Institut Notre-Dame", place: "フランス・サン＝ジェルマン＝アン＝レー", detail: "バカロレアS（理系）", icon: "images/schools/institut-notre-dame.webp" },
+      { years: "2013-09/2015-07", school: "Bethesda-Chevy Chase High School", place: "アメリカ・メリーランド州ベセスダ", detail: "", icon: "images/schools/bethesda-chevy-chase.webp" },
+      { years: "2012-09/2015-07", school: "日本語学校（WJLS）", place: "アメリカ・メリーランド州ベセスダ", detail: "", icon: "images/schools/wjls.webp" },
+      { years: "2012-09/2013-07", school: "Lycée Rochambeau", place: "アメリカ・メリーランド州ベセスダ", detail: "", icon: "images/schools/rochambeau.webp" },
+      { years: "2009-09/2012-07", school: "Lycée International de Saint-Germain-en-Laye", place: "フランス・サン＝ジェルマン＝アン＝レー", detail: "", icon: "images/schools/lycee-international.webp" },
+      { years: "2009-09/2010-07", school: "École Bonnenfant", place: "フランス・サン＝ジェルマン＝アン＝レー", detail: "" },
+      { years: "2005-09/2009-07", school: "Lycée Français de New York", place: "アメリカ・ニューヨーク州ニューヨーク市", detail: "", icon: "images/schools/lfny.webp" },
+      { years: "2001-07/2005-07", school: "要町保育園", place: "日本・東京", detail: "" },
     ],
 
     servicesHeading: "活動内容",
     services: [
       { mark: "</>", title: "コンピュータサイエンス", items: "フルスタック · Webアプリ · UX/UI · コンピュータビジョン" },
       { mark: "►", title: "コンテンツ制作", items: "Twitch · YouTube · 小説執筆" },
-      { mark: "Aあ", title: "言語", items: "フランス語 · 英語 · 日本語" },
+      { mark: "Aあ", title: "言語", items: "フランス語 · 英語 · 日本語（すべて話せます）" },
     ],
 
     skillsHeading: "スキル",
@@ -236,7 +247,7 @@ const TEXT = {
     availableHeading: "求職中",
     available: ["インターンシップ：2027年4月から", "正社員：2027年9月から"],
 
-    contact: { email: "メール", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube（日本語Vlog）", cv: "履歴書（PDF・英語）" },
+    contact: { emailWork: "メール（仕事）", emailTft: "メール（TFT・配信）", github: "GitHub", twitch: "Twitch", youtube: "YouTube", youtubeJapanese: "YouTube（日本語Vlog）", cv: "履歴書（PDF）" },
 
     todo: "TODO：",
     todoLabels: {

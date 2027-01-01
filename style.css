@@ -385,12 +385,46 @@ button {
 
 @media (max-width: 540px) {
   :root:lang(ja) .nameplate {
-    font-size: 11.4cqi;
+    font-size: 21cqi;
   }
 }
 
 .nameplate .word {
   white-space: nowrap;
+}
+
+/* Reading above the Japanese name */
+.nameplate ruby {
+  ruby-align: center;
+}
+
+.nameplate rt {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: max(0.13em, 12px);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--ink-muted);
+}
+
+/* The name in Latin letters, beside the Japanese one */
+.side-name {
+  flex-shrink: 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* Holds the CV while it prints */
+.cv-print-frame {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Japanese Hanko seal */
@@ -409,7 +443,6 @@ button {
   font-size: clamp(18px, 2vw, 24px);
   line-height: 1;
   letter-spacing: 0.14em;
-  transform: rotate(-3deg);
   box-shadow: inset 0 0 0 1px rgba(198, 30, 22, 0.25);
 }
 
@@ -460,6 +493,21 @@ button {
   margin-top: 14px;
   font-family: var(--mono);
   font-size: 12px;
+}
+
+.header-email-line {
+  display: block;
+}
+
+.header-email-line + .header-email-line {
+  margin-top: 12px;
+}
+
+.header-email-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
 }
 
 .header-email a {
@@ -1206,7 +1254,7 @@ button {
 
 .chrono-entry {
   display: grid;
-  grid-template-columns: minmax(112px, 148px) minmax(0, 1fr);
+  grid-template-columns: minmax(112px, 148px) minmax(0, 1fr) 46px;
   gap: 6px 16px;
   align-items: baseline;
   padding: 13px 0;
@@ -1235,6 +1283,22 @@ button {
   font-size: 1.04rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+/* The school's logo, on the right */
+.chrono-icon {
+  align-self: center;
+  justify-self: center;
+  max-width: 46px;
+  max-height: 46px;
+}
+
+.chrono-place {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
 .chrono-detail {
@@ -1316,6 +1380,10 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.contact-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .contact-card {
@@ -1914,7 +1982,6 @@ button {
   .hanko-seal {
     writing-mode: horizontal-tb;
     align-self: flex-start;
-    transform: rotate(-1.5deg);
     padding: 5px 10px;
   }
 
@@ -1994,8 +2061,16 @@ button {
   }
 
   .chrono-entry {
-    grid-template-columns: 1fr;
-    gap: 2px;
+    grid-template-columns: minmax(0, 1fr) 46px;
+    gap: 2px 12px;
+  }
+
+  .chrono-entry > * {
+    grid-column: 1;
+  }
+
+  .chrono-entry > .chrono-icon {
+    grid-area: 1 / 2 / span 2;
   }
 
   .contact-grid {

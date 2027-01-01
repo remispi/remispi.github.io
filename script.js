@@ -37,7 +37,7 @@ const ZINE_UI = {
     chronologyHeading: "Chronology",
     contactHeading: "Contact",
     backToTop: "Back to top ↑",
-    backStripLeft: "Rémi Paillaud-Iwabuchi · aka JustRemikun",
+    backStripLeft: "Rémi Paillaud-Iwabuchi · aka JustRemikun, remi.spi",
     entriesCount: (n) => (n === 1 ? "1 entry" : `${n} entries`),
     filterAria: "Filter works by category",
     desks: {
@@ -90,7 +90,7 @@ const ZINE_UI = {
     chronologyHeading: "Parcours",
     contactHeading: "Contact",
     backToTop: "Haut de page ↑",
-    backStripLeft: "Rémi Paillaud-Iwabuchi · alias JustRemikun",
+    backStripLeft: "Rémi Paillaud-Iwabuchi · alias JustRemikun, remi.spi",
     entriesCount: (n) => (n === 1 ? "1 entrée" : `${n} entrées`),
     filterAria: "Filtrer les projets par rubrique",
     desks: {
@@ -143,7 +143,7 @@ const ZINE_UI = {
     chronologyHeading: "経歴",
     contactHeading: "連絡先",
     backToTop: "先頭へ戻る ↑",
-    backStripLeft: "Rémi Paillaud-Iwabuchi（岩渕怜深）",
+    backStripLeft: "岩渕怜深（Rémi Paillaud-Iwabuchi）",
     entriesCount: (n) => `${n}件`,
     filterAria: "カテゴリで絞り込み",
     desks: {
@@ -280,10 +280,13 @@ function highlighted(string) {
   return string.split("**").map((part, i) => (i % 2 ? el("b", "highlight", part) : part));
 }
 
+/* emailWork and emailTft in text.js. */
+const isEmail = (key) => key.startsWith("email");
+
 function contactLink(key, label, className = "") {
-  const value = CONTACT[key];
+  const value = contactValue(key, lang);
   if (!value) return todo(key);
-  return link(key === "email" ? `mailto:${value}` : resolveAsset(value), label, className);
+  return link(isEmail(key) ? `mailto:${value}` : resolveAsset(value), label, className);
 }
 
 /* ---------- Project Numbering & Desk Classification ---------- */
@@ -389,7 +392,7 @@ function renderChrome() {
   $('meta[name="description"]').content = t.metaDescription;
 
   $("#skip-link").textContent = ui.skipToWorks;
-  $("#issue-stamp").textContent = NAME;
+  $("#issue-stamp").textContent = mainName(lang);
   $("#nav-works").textContent = ui.navWorks;
   $("#nav-practice").textContent = ui.navPractice;
   $("#nav-chronology").textContent = ui.navChronology;
@@ -407,19 +410,28 @@ function renderChrome() {
 
   $("#currently-label").textContent = t.currently;
 
+  /* The Japanese page swaps the two names: 岩渕怜深 is the big one, with its reading above. */
+  const japaneseFirst = lang === "ja" && Boolean(JAPANESE_NAME);
   const words = NAME.split(" ").map((word) => el("span", "word", word));
   $("#name").replaceChildren(
-    words[0],
-    ...words.slice(1).flatMap((word) => [" ", word])
+    ...(japaneseFirst
+      ? JAPANESE_NAME_READING.map(([kanji, reading]) => el("ruby", "", kanji, el("rt", "", reading)))
+      : words.flatMap((word, i) => (i ? [" ", word] : [word])))
   );
 
-  const jpName = $("#japanese-name");
-  jpName.hidden = lang !== "ja";
-  jpName.replaceChildren(JAPANESE_NAME ?? todo("japaneseName"));
+  const sideName = $("#side-name");
+  sideName.hidden = false;
+  sideName.className = japaneseFirst ? "side-name" : "hanko-seal";
+  sideName.lang = japaneseFirst ? "fr" : "ja";
+  sideName.replaceChildren(japaneseFirst ? NAME : JAPANESE_NAME ?? todo("japaneseName"));
 
   $("#aka").textContent = t.aka;
   $("#roles").textContent = t.roles;
-  $("#header-email").replaceChildren(contactLink("email", CONTACT.email));
+  $("#header-email").replaceChildren(
+    ...Object.keys(CONTACT).filter(isEmail).map((key) =>
+      el("span", "header-email-line", el("span", "header-email-label", t.contact[key]), contactLink(key, CONTACT[key]))
+    )
+  );
 
   const timelineBtn = $("#timeline-btn");
   timelineBtn.textContent = `${t.timelineButton ?? ui.timelineFallback} →`;
@@ -435,8 +447,9 @@ function renderChrome() {
     ...t.available.map((line) => el("p", "", line ?? todo("item")))
   );
   const noticeActions = $("#notice-actions");
-  const cvBtn = CONTACT.cv
-    ? link(resolveAsset(CONTACT.cv), ui.viewCv, "action-btn action-btn-vermilion")
+  const cvFile = contactValue("cv", lang);
+  const cvBtn = cvFile
+    ? link(resolveAsset(cvFile), ui.viewCv, "action-btn action-btn-vermilion")
     : todo("cv");
   const contactJump = el("a", "action-btn", ui.getInTouch);
   contactJump.href = "#contact";
@@ -664,16 +677,24 @@ function renderChronology() {
   chronoTimelineBtn.href = resolveAsset("timeline/");
 
   $("#education").replaceChildren(
-    ...t.education.map(({ years, school, detail }) => {
+    ...t.education.map(({ years, school, place, detail, icon }) => {
       const isCurrent = years.endsWith("/");
       const right = el("div", "", el("span", "chrono-school", school));
+      if (place) right.append(el("span", "chrono-place", place));
       if (detail) right.append(el("span", "chrono-detail", detail));
-      return el(
+      const entry = el(
         "div",
         isCurrent ? "chrono-entry is-current" : "chrono-entry",
         el("span", "chrono-years", dates(years)),
         right
       );
+      if (icon) {
+        const logo = el("img", "chrono-icon");
+        logo.src = resolveAsset(icon);
+        logo.alt = "";
+        entry.append(logo);
+      }
+      return entry;
     })
   );
 }
@@ -693,14 +714,14 @@ function renderColophon() {
   const contactGrid = $("#contact-links");
   contactGrid.replaceChildren(
     ...Object.keys(CONTACT).map((key) => {
-      const value = CONTACT[key];
+      const value = contactValue(key, lang);
       const label = t.contact[key];
       if (!value) {
         return el("div", "contact-card", todo(key));
       }
-      const href = key === "email" ? `mailto:${value}` : resolveAsset(value);
+      const href = isEmail(key) ? `mailto:${value}` : resolveAsset(value);
       const subText =
-        key === "email"
+        isEmail(key)
           ? value
           : value.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
       const card = link(href, "", "contact-card");
@@ -888,11 +909,11 @@ function updateTitle() {
   if (activeDossierId) {
     const row = rowData().find((r) => r.id === activeDossierId);
     if (row) {
-      document.title = `${localized(row.title)} | ${NAME}`;
+      document.title = `${localized(row.title)} | ${mainName(lang)}`;
       return;
     }
   }
-  document.title = NAME;
+  document.title = mainName(lang);
 }
 
 function syncHash() {
@@ -1000,6 +1021,7 @@ function render() {
   renderWorksStage();
   renderPractice();
   renderChronology();
+  renderPlacesMap();
   renderColophon();
   showCurrently();
 
@@ -1030,8 +1052,39 @@ $("#desk-filters").addEventListener("click", (event) => {
   if (button) chooseDesk(button.dataset.desk);
 });
 
-$("#print-btn").addEventListener("click", () => window.print());
-$("#colophon-print-btn").addEventListener("click", () => window.print());
+/* Prints the CV in the page's language, not the page. Phones, and browsers that cannot
+   show PDFs in a page, open the CV instead. */
+function printCv() {
+  const file = resolveAsset(contactValue("cv", lang));
+  if (!navigator.pdfViewerEnabled || matchMedia("(pointer: coarse)").matches) {
+    window.open(file, "_blank", "noopener");
+    return;
+  }
+  $("#cv-print-frame")?.remove();
+  const frame = el("iframe", "cv-print-frame");
+  frame.id = "cv-print-frame";
+  frame.tabIndex = -1;
+  frame.setAttribute("aria-hidden", "true");
+  frame.addEventListener("load", () => {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } catch {
+      window.location.href = file;
+    }
+  });
+  frame.src = file;
+  document.body.append(frame);
+}
+
+$("#print-btn").addEventListener("click", printCv);
+$("#colophon-print-btn").addEventListener("click", printCv);
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "p") {
+    event.preventDefault();
+    printCv();
+  }
+});
 
 $("#dossier-backdrop").addEventListener("click", (event) => {
   if (event.target === $("#dossier-backdrop")) closeDossier();

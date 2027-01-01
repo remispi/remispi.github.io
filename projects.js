@@ -323,7 +323,7 @@ const PROJECTS = [
     description: {
       en: "My Japanese IRL channel: vlogs about everyday student life in London and Paris, from after-class routines at Imperial College and exam season to market cooking and thrift shopping. I also tried to walk 100 km: my legs gave up at 70 km.",
       fr: "Ma chaîne IRL japonaise : des vlogs sur le quotidien étudiant à Londres et à Paris, des fins de journée à l'Imperial College et des révisions jusqu'à la cuisine du marché et aux friperies. J'ai aussi tenté une marche de 100 km : mes jambes ont lâché au bout de 70 km.",
-      ja: "大学生の日常をお届けする、日本語の実写チャンネルです。インペリアル・カレッジ・ロンドンでの放課後や試験前の様子から、パリのマルシェでの買い物と料理、古着屋巡りまで、ロンドンとパリでの暮らしを紹介しています。100kmウォークにも挑戦しましたが、70km地点で足が限界を迎えました。",
+      ja: "大学生の日常をお届けする、日本語の実写チャンネルです。Imperial College Londonでの放課後や試験前の様子から、パリのマルシェでの買い物と料理、古着屋巡りまで、ロンドンとパリでの暮らしを紹介しています。100kmウォークにも挑戦しましたが、70km地点で足が限界を迎えました。",
     },
     images: [
       { src: "images/remi-kun-1.webp", alt: { en: "Video thumbnail about skincare for men", fr: "Miniature de vidéo sur les soins de la peau pour hommes", ja: "動画サムネイル「男子のSkincare」" } },

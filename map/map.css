@@ -1,0 +1,64 @@
+/* The map of the places I lived in, under the chronology. Colours and fonts come from ../style.css. */
+
+.places-map { margin-top: clamp(28px, 4vw, 48px); }
+
+.map-panels { display: grid; grid-template-columns: 900fr 380fr; gap: 14px; }
+.map-panel { position: relative; border: 1px solid var(--rule); background: var(--paper-card); overflow: hidden; }
+.map-panel svg { display: block; width: 100%; height: 100%; }
+.map-world { aspect-ratio: 900 / 420; }
+.map-close { aspect-ratio: 380 / 420; }
+
+.map-borders, .map-move, .map-frame { fill: none; vector-effect: non-scaling-stroke; }
+.map-borders { stroke: var(--paper-card); stroke-width: 1.2; }
+.map-frame { stroke: var(--ink); }
+.map-move { stroke: var(--cobalt); stroke-width: 1.5; opacity: 0.65; }
+.has-pick .map-move { opacity: 0.16; }
+.has-pick .map-move.is-on { stroke: var(--vermilion); stroke-width: 2.5; opacity: 1; }
+
+.map-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px; border: 1.5px solid var(--paper-card); border-radius: 50%; background: var(--cobalt); pointer-events: none; }
+.map-dot.is-on { z-index: 2; width: 17px; height: 17px; margin: -8.5px; background: var(--vermilion); }
+
+.map-label { position: absolute; padding: 3px 7px; font-family: var(--mono); font-size: 11px; line-height: 1.35; text-align: left; white-space: nowrap; text-shadow: 0 0 3px var(--paper-card), 0 0 3px var(--paper-card), 0 0 5px var(--paper-card), 0 0 5px var(--paper-card); }
+.map-label b { display: block; font-family: var(--display); font-size: 19px; font-weight: 400; line-height: 1.15; }
+:root:lang(ja) .map-label b { font-size: 16px; font-weight: 600; }
+.map-label span { display: block; color: var(--ink-muted); }
+.map-label:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.map-label.is-on { z-index: 2; background: var(--vermilion); color: var(--paper-card); text-shadow: none; }
+.map-label.is-on span { color: inherit; }
+.map-label.is-left { transform: translate(calc(-100% - 11px), -88%); }
+.map-label.is-beside-left { transform: translate(calc(-100% - 11px), -50%); }
+.map-label.is-right { transform: translate(11px, -50%); }
+.map-label.is-below { transform: translate(-50%, 11px); }
+.map-label.is-above-left { transform: translate(calc(-100% + 14px), calc(-100% - 11px)); }
+.map-label.is-below-right { transform: translate(-32px, 11px); }
+
+/* Each period is as wide as the time spent there. */
+.map-periods { display: flex; gap: 2px; margin-top: 18px; }
+.map-periods button { flex: 1 1 0; min-width: 0; height: 42px; padding-left: clamp(3px, 0.6vw, 10px); overflow: hidden; border-top: 3px solid var(--cobalt); background: var(--paper-alt); font-family: var(--mono); font-size: 12px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.map-periods button:hover { background: var(--cobalt-soft); }
+.map-periods button[aria-pressed="true"] { border-color: var(--vermilion); background: var(--vermilion); color: var(--paper-card); }
+.map-years { position: relative; height: 20px; margin-top: 5px; font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+.map-years span { position: absolute; transform: translateX(-50%); }
+.map-years span:first-child { transform: none; }
+
+/* Tall enough for a stay with schools, so the page does not jump while playing. */
+.map-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 28px; min-height: 96px; margin-top: 12px; }
+.map-details { flex: 1 1 300px; color: var(--ink-muted); }
+.map-place { font-family: var(--display); font-size: 1.8rem; line-height: 1.2; color: var(--ink); }
+:root:lang(ja) .map-place { font-size: 1.4rem; font-weight: 600; }
+.map-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.map-controls .action-btn { min-height: 36px; }
+
+@media (max-width: 820px) {
+  .map-panels { grid-template-columns: 1fr; }
+  .map-label { padding: 2px 5px; }
+  .map-label b { font-size: 16px; }
+  :root:lang(ja) .map-label b { font-size: 14px; }
+  .map-world .map-label span, .map-periods button span { display: none; }
+  .map-label.is-above-left { transform: translate(calc(-100% + 46px), calc(-100% - 9px)); }
+  .map-details { min-height: 130px; }
+}
+
+@media print {
+  .map-controls { display: none; }
+}

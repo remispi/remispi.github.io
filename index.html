@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="map/map.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#works" id="skip-link">Skip to works</a>
@@ -58,7 +59,7 @@
 
       <div class="nameplate-band">
         <h1 id="name" class="nameplate"></h1>
-        <p id="japanese-name" class="hanko-seal" hidden></p>
+        <p id="side-name" class="hanko-seal" lang="ja" hidden></p>
       </div>
 
       <div class="deck-strip">
@@ -129,6 +130,8 @@
         </div>
 
         <div id="education" class="chronology-grid"></div>
+
+        <div id="places-map" class="places-map"></div>
       </section>
     </main>
 
@@ -187,8 +190,12 @@
     <p style="padding:2rem;font-family:monospace">JavaScript is needed to view this page. / JavaScript est nécessaire pour afficher cette page. / このページの表示にはJavaScriptが必要です。</p>
   </noscript>
 
-  <script src="text.js"></script>
-  <script src="projects.js"></script>
-  <script src="script.js"></script>
+  <!-- Raise every ?v= number when script.js, style.css or the format of projects.js changes, so browsers never mix old and new files. Not needed to add a project. -->
+  <script src="text.js?v=14"></script>
+  <script src="projects.js?v=14"></script>
+  <script src="places.js?v=14"></script>
+  <script src="map/outlines.js?v=14"></script>
+  <script src="map/map.js?v=14"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
