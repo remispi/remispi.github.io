@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rémi Paillaud-Iwabuchi</title>
+  <meta name="claude:search" content="Trilingual personal portfolio in English, French and Japanese, shown as an interactive life timeline. Drag, zoom, filter by group or search, then click an event to open a pop-up with its description and pictures. Coloured bars and dots above and below a year ruler, with a list view, a story mode and light and dark palettes.">
+  <meta name="description" content="">
+  <meta name="theme-color" content="#170f16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fe7fc0'%3E%3Cellipse id='p' cx='12' cy='7.2' rx='3.4' ry='4.6'/%3E%3Cuse href='%23p' transform='rotate(72 12 12)'/%3E%3Cuse href='%23p' transform='rotate(144 12 12)'/%3E%3Cuse href='%23p' transform='rotate(216 12 12)'/%3E%3Cuse href='%23p' transform='rotate(288 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%231c0715'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Visible text comes from text.js, projects.js and timeline.js. data-t: text, data-l: aria-label. -->
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" id="logo"></svg></span>
+      <div>
+        <h1 class="brand-name" id="name"></h1>
+        <div class="brand-sub" id="sub"></div>
+      </div>
+    </div>
+    <span class="sync"><i></i><span id="currently"></span></span>
+    <div class="top-tools">
+      <div class="seg" id="languages" role="group" data-l="language">
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" class="field" type="search" data-l="search" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+        <ul id="results" class="results" hidden></ul>
+      </div>
+      <span id="settings" style="display:contents">
+        <span id="palette-set" style="display:contents">
+          <select id="palette" class="field" data-l="palette">
+            <option value="system" data-t="followSystem"></option>
+            <option value="sakura">Sakura</option>
+            <option value="midnight">Midnight</option>
+            <option value="daylight">Daylight</option>
+            <option value="dusk">Dusk</option>
+            <option value="contrast" data-t="contrast"></option>
+          </select>
+          <label class="switch"><input type="checkbox" id="cb" role="switch"> <span data-t="colourBlind"></span></label>
+        </span>
+      </span>
+      <button class="btn icon" id="open-help" type="button" data-l="help">?</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <button class="btn primary" type="button" data-go="contact"></button>
+    <button class="btn" type="button" data-go="about"></button>
+    <button class="btn" type="button" data-go="skills"></button>
+    <div class="cluster" role="group" data-l="zoom">
+      <button class="btn icon" id="zoom-out" type="button" data-l="zoomOut">−</button>
+      <button class="btn icon" id="zoom-in" type="button" data-l="zoomIn">+</button>
+      <button class="btn" id="fit" type="button" data-t="fit"></button>
+      <button class="btn hide-sm" id="today" type="button" data-t="today"></button>
+    </div>
+    <div class="seg" role="group" data-l="view">
+      <button type="button" id="v-tl" aria-pressed="true" data-t="timeline"></button>
+      <button type="button" id="v-list" aria-pressed="false" data-t="list"></button>
+    </div>
+    <div class="pop-anchor">
+      <button class="btn" id="open-view" type="button" aria-expanded="false" aria-controls="view-pop" data-t="display"></button>
+      <div class="pop" id="view-pop" hidden>
+        <div class="lab"><span data-t="layout"></span>
+          <div class="seg" role="group" data-l="layout">
+            <button type="button" data-layout="packed" aria-pressed="true" data-t="packed"></button>
+            <button type="button" data-layout="lanes" aria-pressed="false" data-t="lanes"></button>
+          </div>
+        </div>
+        <div class="lab"><span data-t="show"></span>
+          <div class="seg" role="group" data-l="show">
+            <button type="button" data-imp="1" aria-pressed="true" data-t="everything"></button>
+            <button type="button" data-imp="2" aria-pressed="false" data-t="hideMinor"></button>
+            <button type="button" data-imp="3" aria-pressed="false" data-t="majorOnly"></button>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-photos" role="switch" checked> <span data-t="photos"></span></label>
+        <div class="help-set" id="settings-small"></div>
+      </div>
+    </div>
+    <button class="btn" id="story" type="button" data-l="play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span data-t="play"></span>
+    </button>
+  </div>
+
+  <div class="chips-row">
+    <div class="chips" id="chips" role="group" data-l="groups"></div>
+    <span class="readout tabular" id="readout"></span>
+  </div>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage" tabindex="0" role="group" data-l="stage">
+      <div class="canvas above" id="canvas-a">
+        <div class="grid" id="grid-a"></div>
+        <div class="events" id="events-a"></div>
+      </div>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <div class="canvas" id="canvas">
+        <div class="grid" id="grid"></div>
+        <div class="events" id="events"></div>
+      </div>
+    </div>
+    <div class="list" id="list" hidden></div>
+
+    <aside class="story" id="storybox" hidden data-l="play">
+      <div class="count" id="st-count"></div>
+      <button class="shot" id="st-shot" type="button" data-l="enlarge"><img id="st-img" alt=""></button>
+      <div aria-live="polite">
+        <h2 id="st-title"></h2>
+        <div class="when" id="st-when"></div>
+      </div>
+      <p class="note" id="st-note"></p>
+      <div class="ctl">
+        <button class="btn" id="st-prev" type="button" data-t="previous"></button>
+        <button class="btn primary" id="st-next" type="button"></button>
+        <button class="btn" id="st-play" type="button" aria-pressed="false"></button>
+        <span class="grow"></span>
+        <button class="btn" id="st-more" type="button" data-t="details"></button>
+        <button class="btn icon" id="st-close" type="button" data-l="close">×</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="overview" id="overview" role="slider" tabindex="0" data-l="overview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+
+<dialog id="panel" class="detail" aria-labelledby="panel-title">
+  <div class="ed-head">
+    <h2 id="panel-title" tabindex="-1" autofocus></h2>
+    <button class="btn icon ghost" id="panel-close" type="button" data-l="close">×</button>
+  </div>
+  <div class="body" id="panel-body"></div>
+</dialog>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <h2 id="help-title" data-t="help"></h2>
+  <p class="sub" data-t="helpIntro"></p>
+  <dl class="keys" id="keys"></dl>
+  <div class="dlg-foot"><button class="btn primary" type="button" data-close data-t="done"></button></div>
+</dialog>
+
+<dialog id="dlg-image" class="lightbox" aria-labelledby="lb-cap">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="dlg-foot"><button class="btn primary" type="button" data-close data-t="done"></button></div>
+</dialog>
+
+<noscript>JavaScript is needed to view this page. / JavaScript est nécessaire pour afficher cette page. / このページの表示にはJavaScriptが必要です。</noscript>
+
+<script src="../text.js"></script>
+<script src="../projects.js"></script>
+<script src="videos.js"></script>
+<script src="timeline.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

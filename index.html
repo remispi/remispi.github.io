@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rémi Paillaud-Iwabuchi</title>
+  <meta name="description" content="">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23f4efe4'/%3E%3Ctext x='16' y='25' font-size='26' font-family='serif' fill='%23c61e16' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#works" id="skip-link">Skip to works</a>
+
+  <!-- Sticky Running Folio / Utility Bar -->
+  <nav class="folio-bar" id="folio-bar" aria-label="Primary">
+    <div class="folio-inner">
+      <a class="issue-stamp" href="#top" id="issue-stamp"></a>
+
+      <div class="folio-nav" id="folio-nav">
+        <a href="#works" id="nav-works"></a>
+        <a href="#practice" id="nav-practice"></a>
+        <a href="#chronology" id="nav-chronology"></a>
+        <a href="#colophon" id="nav-colophon"></a>
+      </div>
+
+      <div class="folio-controls">
+        <div class="control-group languages" id="languages" role="group">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+        </div>
+
+        <div class="control-group view-toggle" id="view-toggle" role="group">
+          <button type="button" data-view="zine" aria-pressed="true" id="view-zine-btn"></button>
+          <button type="button" data-view="index" aria-pressed="false" id="view-index-btn"></button>
+        </div>
+
+        <button type="button" class="print-btn" id="print-btn"></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-shell" id="top">
+    <!-- Broadsheet Masthead -->
+    <header class="masthead">
+      <div class="press-strip">
+        <div class="dispatch-ticker" aria-live="polite">
+          <span class="ticker-dot" aria-hidden="true"></span>
+          <span class="ticker-label" id="currently-label"></span>
+          <span class="ticker-value"><span id="currently"></span></span>
+        </div>
+      </div>
+
+      <div class="nameplate-band">
+        <h1 id="name" class="nameplate"></h1>
+        <p id="japanese-name" class="hanko-seal" hidden></p>
+      </div>
+
+      <div class="deck-strip">
+        <div class="deck-col deck-identity">
+          <p class="aka" id="aka"></p>
+          <p class="roles" id="roles"></p>
+          <p class="header-email" id="header-email"></p>
+          <p class="timeline-cta"><a class="action-btn action-btn-cobalt" href="timeline/" id="timeline-btn"></a></p>
+        </div>
+
+        <div class="deck-col deck-bio">
+          <h2 class="deck-kicker" id="about-heading"></h2>
+          <div id="bio" class="bio-copy"></div>
+        </div>
+
+        <aside class="deck-col deck-notice">
+          <div class="notice-stamp">
+            <h2 class="notice-kicker" id="available-heading"></h2>
+            <div id="available" class="available-list"></div>
+            <div id="notice-actions" class="notice-actions"></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <!-- Spread 01: Works & Dossiers -->
+      <section id="works" class="spread" aria-labelledby="works-heading">
+        <div class="spread-header">
+          <div class="spread-title-row">
+            <h2 class="spread-title" id="works-heading"></h2>
+            <span class="works-count" id="works-count"></span>
+          </div>
+          <div class="desk-filters" id="desk-filters" role="group"></div>
+        </div>
+
+        <div id="works-stage"></div>
+      </section>
+
+      <!-- Spread 02: Practice & Technical Specimen -->
+      <section id="practice" class="spread" aria-labelledby="practice-heading">
+        <div class="spread-header">
+          <div class="spread-title-row">
+            <h2 class="spread-title" id="practice-heading"></h2>
+          </div>
+        </div>
+
+        <div class="practice-subsection">
+          <h3 class="sub-kicker" id="services-heading"></h3>
+          <div id="services" class="departments-grid"></div>
+        </div>
+
+        <div class="practice-subsection specimen-subsection">
+          <div class="specimen-head">
+            <h3 class="sub-kicker" id="skills-heading"></h3>
+          </div>
+          <div id="skills" class="specimen-ledger"></div>
+        </div>
+      </section>
+
+      <!-- Spread 03: Chronology / Passport -->
+      <section id="chronology" class="spread" aria-labelledby="chronology-heading">
+        <div class="spread-header">
+          <div class="spread-title-row">
+            <h2 class="spread-title" id="chronology-heading"></h2>
+            <a class="action-btn chronology-timeline-btn" href="timeline/" id="chronology-timeline-btn"></a>
+          </div>
+        </div>
+
+        <div id="education" class="chronology-grid"></div>
+      </section>
+    </main>
+
+    <!-- Back Cover: Contact Directory & Colophon -->
+    <footer id="colophon" class="spread back-cover" aria-labelledby="contact-heading">
+      <span class="crop-mark crop-tl" aria-hidden="true"></span>
+      <span class="crop-mark crop-tr" aria-hidden="true"></span>
+      <span class="crop-mark crop-bl" aria-hidden="true"></span>
+      <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+      <div class="back-cover-grid">
+        <div class="back-contact">
+          <h2 class="back-title" id="contact-heading"></h2>
+          <div id="colophon-available" class="colophon-available"></div>
+          <div id="contact-links" class="contact-grid"></div>
+        </div>
+
+        <div class="back-colophon">
+          <h2 class="shortcuts-heading" id="shortcuts-heading"></h2>
+          <dl class="shortcuts-legend" id="shortcuts-legend"></dl>
+          <div class="colophon-actions">
+            <button type="button" class="action-btn action-btn-ink" id="colophon-print-btn"></button>
+            <a class="action-btn" href="#top" id="back-to-top"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="back-strip">
+        <span id="back-strip-left"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dossier Reading Sheet Modal -->
+  <div id="dossier-backdrop" class="dossier-backdrop" hidden>
+    <article id="dossier-dialog" class="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" tabindex="-1"></article>
+  </div>
+
+  <!-- Plate Lightbox / Loupe -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <span class="lightbox-counter" id="lightbox-counter"></span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightbox-prev"></button>
+        <button type="button" class="lightbox-btn" id="lightbox-next"></button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close"></button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <noscript>
+    <p style="padding:2rem;font-family:monospace">JavaScript is needed to view this page. / JavaScript est nécessaire pour afficher cette page. / このページの表示にはJavaScriptが必要です。</p>
+  </noscript>
+
+  <script src="text.js"></script>
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
