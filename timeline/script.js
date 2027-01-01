@@ -55,6 +55,7 @@ const EVENTS = [
     group: CATEGORY_GROUP[project.category] ?? "projects",
     importance: project.major || project.category === "internship" ? 3 : 2,
     images: project.images?.map((image) => ({ ...image, src: fromMain(image.src) })),
+    logo: project.logo ? { ...project.logo, src: fromMain(project.logo.src) } : null,
   })),
   ...PROJECTS.flatMap((project) => (project.results ?? []).map((result, i) => ({ ...result, group: CATEGORY_GROUP[project.category] ?? "projects", result: i, parent: project.id }))),
   ...PLACES.map((place) => ({ ...place, group: "places" })),
@@ -543,6 +544,7 @@ function eventBody(e) {
       <h3>${esc(t("partOf"))}</h3>${eventLines([byId.get(e.channel)])}`;
   }
   if (e.result !== undefined) return `${html}<p>${esc(noteOf(e))}</p><h3>${esc(t("partOf"))}</h3>${eventLines([byId.get(e.parent)])}`;
+  if (e.logo) html += `<div class="event-logo"><img src="${esc(e.logo.src)}" alt="${esc(localized(e.logo.alt) ?? "")}"></div>`;
   html += `<p>${orTodo(localized(e.description), "description")}</p>`;
   if (e.link) html += `<div class="links"><a class="btn primary" href="${esc(e.link)}">${esc(TEXT[lang].openProject)}</a></div>`;
   else if (e.link === null) html += `<p>${todo("link")}</p>`;

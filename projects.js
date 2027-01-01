@@ -32,6 +32,7 @@
 
   Optional:
   images        as above; the first one is the cover
+  logo          { src: "images/...", alt: { en, fr, ja } }, company logo for internships
   list          { en: ["..."], fr: ["..."], ja: ["..."] }, shown as a list of highlights
   role          { en, fr, ja }, second line of the title, for internships
   timelineDate  a more precise date for the timeline only, written like year
@@ -46,10 +47,42 @@ const PROJECTS = [
     year: "2026-04/2026-07",
     category: "internship",
     link: "",
+    logo: {
+      src: "images/logo-ministry-of-justice.svg",
+      alt: { en: "French Ministry of Justice logo", fr: "Logo du Ministère de la Justice", ja: "フランス司法省のロゴ" },
+    },
     description: {
       en: "Full-stack developer internship at the Direction du Numérique (digital department) in Paris. I built API-management features with Symfony and TypeScript, moved the front end from jQuery to Stimulus and TypeScript across about 30 templates, and wrote onboarding documentation for future developers.",
       fr: "Stage de développement full-stack à la Direction du Numérique, à Paris. J'ai développé des fonctionnalités de gestion d'API avec Symfony et TypeScript, migré le front-end de jQuery vers Stimulus et TypeScript sur une trentaine de templates, et rédigé la documentation d'onboarding destinée aux prochaines équipes de développement.",
       ja: "パリのデジタル部門（Direction du Numérique）で、フルスタック開発のインターンシップを経験しました。SymfonyとTypeScriptでAPI管理機能を開発し、約30のテンプレートでフロントエンドをjQueryからStimulusとTypeScriptへ移行しました。後任の開発者向けの導入資料も作成しました。",
+    },
+  },
+  {
+    id: "nekocam",
+    title: "NekoCam",
+    type: { en: "Desktop app", fr: "Appli de bureau", ja: "デスクトップアプリ" },
+    year: "2027",
+    timelineDate: "2027-01/2027-01",
+    category: "software",
+    link: "",
+    description: {
+      en: "A lightweight Windows virtual webcam built for streaming with OBS, Discord and video calls. It runs a zero-drop pipeline with asynchronous YuNet face tracking, head-tracked cat ears, face-only skin smoothing and subtle sparkles, exposed as a native DirectShow camera device. Built with C++20, OpenCV, DirectX 11 and Dear ImGui.",
+      fr: "Une webcam virtuelle Windows légère conçue pour le streaming sur OBS, Discord et les appels vidéo. Elle s'appuie sur un pipeline sans perte d'images avec suivi du visage asynchrone (YuNet), oreilles de chat qui suivent la tête, lissage de peau limité au visage et légers scintillements, le tout exposé comme une vraie caméra DirectShow. Réalisée avec C++20, OpenCV, DirectX 11 et Dear ImGui.",
+      ja: "OBSやDiscord、ビデオ通話向けに作った軽量なWindows用仮想Webカメラです。非同期のYuNet顔追跡、頭に追従する猫耳、顔領域のみに適用する肌補正、さりげないキラキラ効果を備えたフレーム落ちゼロのパイプラインを組み、DirectShow仮想カメラとして出力します。使用技術：C++20、OpenCV、DirectX 11、Dear ImGui。",
+    },
+  },
+  {
+    id: "twitch-chat-generator",
+    title: "Twitch Chat Generator",
+    type: { en: "Web app", fr: "Appli web", ja: "Webアプリ" },
+    year: "2027",
+    timelineDate: "2027-01/2027-01",
+    category: "software",
+    link: "",
+    description: {
+      en: "A browser tool that renders Twitch-style chat messages as high-resolution PNGs for video editing and thumbnails. Customise usernames, colours, timestamps, badges and emotes, choose a dark, light or transparent background, and export at up to 4x scale completely offline. Built with JavaScript and HTML Canvas.",
+      fr: "Un outil dans le navigateur qui génère des messages de chat façon Twitch en PNG haute résolution pour le montage vidéo et les miniatures. On personnalise les pseudos, couleurs, horaires, badges et emotes, on choisit un fond sombre, clair ou transparent, et on exporte jusqu'en 4x entièrement hors ligne. Réalisé avec JavaScript et HTML Canvas.",
+      ja: "動画編集やサムネイル制作向けに、Twitch風のチャットメッセージを高解像度PNGとして書き出せるブラウザツールです。ユーザー名・色・時刻・バッジ・スタンプを自由に設定し、ダーク・ライト・透過背景から選んで最大4倍解像度で完全オフライン書き出しできます。使用技術：JavaScript、HTML Canvas。",
     },
   },
   {
@@ -70,6 +103,20 @@ const PROJECTS = [
       { src: "images/worldforge-2.webp", alt: { en: "The same planet with its lines and sources of magic", fr: "La même planète avec ses lignes et ses sources de magie", ja: "同じ惑星の魔力の流れと源を示した地図" } },
       { src: "images/worldforge-3.webp", alt: { en: "Worldforge Studio: the map editor and its tools", fr: "Worldforge Studio : l'éditeur de cartes et ses outils", ja: "Worldforge Studio：地図エディターとツール" } },
     ],
+  },
+  {
+    id: "song-breakdown",
+    title: "Song Breakdown",
+    type: { en: "Desktop app", fr: "Appli de bureau", ja: "デスクトップアプリ" },
+    year: "2026",
+    timelineDate: "2026-12/2026-12",
+    category: "software",
+    link: "",
+    description: {
+      en: "A local music-production study tool to break down songs I own, analyse structure, drums, harmony, melody and aligned lyrics, index a personal sample library, and rebuild parts by ear. First built as a local Python and TypeScript app, with a native Windows rewrite in Rust. Built with Python, TypeScript and Rust.",
+      fr: "Un outil local pour apprendre la production musicale en décomposant des morceaux : analyse de la structure, de la batterie, de l'harmonie, de la mélodie et des paroles synchronisées, indexation de sa bibliothèque de samples et reconstruction à l'oreille. Développé d'abord en Python et TypeScript, puis réécrit en application Windows native en Rust. Réalisé avec Python, TypeScript et Rust.",
+      ja: "手持ちの楽曲を分解して音楽制作を学ぶためのローカルツールです。曲構成・ドラム・和音・メロディ・歌詞の同期解析や、手元のサンプル音源のインデックス化に対応し、耳コピーでの再構築を助けます。PythonとTypeScriptで開発し、RustによるWindowsネイティブ版への書き換えも進めました。使用技術：Python、TypeScript、Rust。",
+    },
   },
   {
     id: "tft-buddy",
@@ -105,6 +152,20 @@ const PROJECTS = [
     images: [
       { src: "images/shorts-editor-1.webp", alt: { en: "Shorts Editor with one of my TFT streams open", fr: "Shorts Editor avec un de mes streams TFT ouvert", ja: "自分のTFT配信を開いたShorts Editorの画面" } },
     ],
+  },
+  {
+    id: "stream-log",
+    title: "Stream Log",
+    type: { en: "Desktop app", fr: "Appli de bureau", ja: "デスクトップアプリ" },
+    year: "2026",
+    timelineDate: "2026-11/2026-12",
+    category: "software",
+    link: "https://github.com/remispi/stream-logs-stable",
+    description: {
+      en: "A Windows app that turns a long stream VOD into a short, timestamped log of what happened, readable at about a minute per hour of stream. It detects TFT games, laughter, loud moments, chat spikes and topics using local models, and can align two co-stream VODs by their shared audio. Built with Python, Electron and TypeScript.",
+      fr: "Une application Windows qui transforme une longue VOD de stream en un résumé horodaté de ce qui s'est passé, lisible en une minute par heure de live. Elle repère les parties de TFT, les rires, les pics sonores, l'activité du chat et les sujets grâce à des modèles locaux, et synchronise deux VOD de co-stream à partir de leur audio commun. Réalisée avec Python, Electron et TypeScript.",
+      ja: "長時間の配信アーカイブ（VOD）から、配信1時間あたり約1分で読めるタイムスタンプ付きの見どころ一覧を作るWindowsアプリです。ローカルモデルを用いてTFTの試合区間、笑い声、音量・チャットの盛り上がりや話題を自動検出し、音声をもとにコストリーム配信同士の同期も行えます。使用技術：Python、Electron、TypeScript。",
+    },
   },
   {
     id: "llm-harness",
@@ -331,6 +392,7 @@ const PROJECTS = [
       { src: "images/remi-kun-3.webp", alt: { en: "Video thumbnail about student life at home", fr: "Miniature de vidéo sur la vie étudiante à la maison", ja: "自宅での大学生活を紹介する動画のサムネイル" } },
       { src: "images/remi-kun-4.webp", alt: { en: "Video thumbnail about cooking ratatouille", fr: "Miniature de vidéo sur la préparation d'une ratatouille", ja: "動画サムネイル「ラタトゥイユ作ってみた」" } },
       { src: "images/remi-kun-5.webp", alt: { en: "Video thumbnail about Saint-Germain-en-Laye and Louis XIV", fr: "Miniature de vidéo sur Saint-Germain-en-Laye et Louis XIV", ja: "サン＝ジェルマン＝アン＝レーとルイ14世についての動画のサムネイル" } },
+      { src: "images/remi-kun-6.webp", alt: { en: "Video thumbnail: trying to walk a 100 km marathon in Paris", fr: "Miniature de vidéo : tentative de marche de 100 km à Paris", ja: "動画サムネイル「100kmマラソンに挑戦する大学生」" } },
     ],
   },
   {
@@ -341,11 +403,18 @@ const PROJECTS = [
     year: "2022-06/2022-09",
     category: "internship",
     link: "",
+    logo: {
+      src: "images/logo-omron-sinic-x.png",
+      alt: { en: "OMRON SINIC X logo", fr: "Logo d'OMRON SINIC X", ja: "オムロン サイニックエックスのロゴ" },
+    },
     description: {
       en: "Robotics engineering internship in Tokyo. I developed a vision system for industrial robotic arms by adapting YOLOv5 for object recognition, and reviewed and implemented research papers on natural language processing for robotic manipulation.",
       fr: "Stage d'ingénierie robotique à Tokyo. J'ai développé un système de vision pour bras robotiques industriels en adaptant YOLOv5 à la reconnaissance d'objets, puis étudié et implémenté des articles de recherche sur le traitement du langage naturel appliqué à la manipulation robotique.",
       ja: "東京で、ロボット工学エンジニアのインターンシップを経験しました。物体認識用にYOLOv5を調整し、産業用ロボットアームの視覚システムを開発しました。また、ロボット操作のための自然言語処理に関する論文を調査し、実装しました。",
     },
+    images: [
+      { src: "images/omron-sinic-x-1.webp", alt: { en: "Dual industrial robotic arms assembly setup at Omron Sinic X", fr: "Deux bras robotiques industriels en assemblage chez Omron Sinic X", ja: "オムロン サイニックエックスでの2台の産業用ロボットアームによる組み立て装置" } },
+    ],
   },
   {
     id: "autonomous-rover",

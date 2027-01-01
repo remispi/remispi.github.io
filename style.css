@@ -961,6 +961,36 @@ button {
   font-style: normal;
 }
 
+.card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card-title-group {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-logo-box {
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--rule-soft);
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 128px;
+  object-fit: contain;
+}
+
 .card-excerpt {
   margin-top: 10px;
   font-size: 0.96rem;
@@ -1611,6 +1641,36 @@ button {
   border-bottom: 1px solid var(--rule-soft);
 }
 
+.dossier-header.has-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dossier-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.dossier-logo-box {
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--rule-soft);
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dossier-logo {
+  display: block;
+  height: 58px;
+  width: auto;
+  max-width: 168px;
+  object-fit: contain;
+}
+
 .dossier-title {
   font-family: var(--display);
   font-weight: 400;
@@ -2090,6 +2150,15 @@ button {
     border: 0;
     box-shadow: none;
     padding: 18px 16px 36px;
+  }
+
+  .card-logo {
+    height: 38px;
+    max-width: 108px;
+  }
+
+  .dossier-header.has-logo {
+    flex-wrap: wrap;
   }
 }
 

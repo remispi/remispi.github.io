@@ -544,9 +544,26 @@ function buildZineCard(row, span) {
     body.append(el("span", "typo-numeral", padNum(row.number)));
   }
 
-  body.append(el("h3", "card-title", localized(row.title) || todo("title")));
-  if (row.role) {
-    body.append(el("p", "card-role", localized(row.role)));
+  if (row.logo) {
+    const titleGroup = el(
+      "div",
+      "card-title-group",
+      el("h3", "card-title", localized(row.title) || todo("title")),
+      ...(row.role ? [el("p", "card-role", localized(row.role))] : [])
+    );
+    const logoImg = el("img", "card-logo");
+    logoImg.src = resolveAsset(row.logo.src);
+    logoImg.alt = localized(row.logo.alt) ?? "";
+    logoImg.loading = "lazy";
+    logoImg.decoding = "async";
+    body.append(
+      el("div", "card-title-row", titleGroup, el("div", "card-logo-box", logoImg))
+    );
+  } else {
+    body.append(el("h3", "card-title", localized(row.title) || todo("title")));
+    if (row.role) {
+      body.append(el("p", "card-role", localized(row.role)));
+    }
   }
   body.append(el("p", "card-excerpt", localized(row.description) || todo("description")));
   card.append(body);
@@ -827,9 +844,23 @@ function buildDossierContent(row) {
 
   const heading = el("h2", "dossier-title", localized(row.title) || todo("title"));
   heading.id = "dossier-title";
-  const header = el("div", "dossier-header", heading);
-  if (row.role) {
-    header.append(el("p", "dossier-role", localized(row.role)));
+  const header = el("div", row.logo ? "dossier-header has-logo" : "dossier-header");
+  if (row.logo) {
+    const headerText = el(
+      "div",
+      "dossier-header-text",
+      heading,
+      ...(row.role ? [el("p", "dossier-role", localized(row.role))] : [])
+    );
+    const logoImg = el("img", "dossier-logo");
+    logoImg.src = resolveAsset(row.logo.src);
+    logoImg.alt = localized(row.logo.alt) ?? "";
+    header.append(headerText, el("div", "dossier-logo-box", logoImg));
+  } else {
+    header.append(heading);
+    if (row.role) {
+      header.append(el("p", "dossier-role", localized(row.role)));
+    }
   }
 
   const lead = el("p", "dossier-lead", localized(row.description) || todo("description"));
