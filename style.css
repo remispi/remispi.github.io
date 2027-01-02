@@ -750,9 +750,32 @@ button {
 }
 
 .card-slot-12 { grid-column: span 12; }
+.card-slot-9  { grid-column: span 9; }
 .card-slot-8  { grid-column: span 8; }
 .card-slot-6  { grid-column: span 6; }
 .card-slot-4  { grid-column: span 4; }
+.card-slot-3  { grid-column: span 3; }
+
+.card-slot-12 .zine-card {
+  padding: clamp(22px, 2.4vw, 32px);
+}
+
+.card-slot-9 .zine-card,
+.card-slot-8 .zine-card {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.card-slot-6 .zine-card.priority-hero {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+.card-slot-4 .zine-card {
+  padding: clamp(14px, 1.5vw, 20px);
+}
+
+.card-slot-3 .zine-card {
+  padding: clamp(12px, 1.25vw, 16px);
+}
 
 .zine-card {
   position: relative;
@@ -795,6 +818,21 @@ button {
   border-top: 3px double var(--rule);
 }
 
+.zine-card.priority-hero:not(.is-dispatch):not(.is-typo) {
+  border-top: 3px solid var(--ink);
+}
+
+.card-slot-12 .zine-card:not(.has-plate) .card-excerpt {
+  max-width: 78ch;
+}
+
+.card-slot-3 .card-folio,
+.card-slot-3 .card-footer {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  font-size: 9.5px;
+}
+
 .card-folio {
   display: flex;
   align-items: center;
@@ -831,31 +869,50 @@ button {
   opacity: 0.4;
 }
 
-/* Featured horizontal layout when a 12-col card has an image */
-.card-slot-12 .zine-card.has-plate {
+/* Featured horizontal layout when a wide card has an image */
+.card-slot-12 .zine-card.has-plate,
+.card-slot-9 .zine-card.has-plate,
+.card-slot-8 .zine-card.has-plate {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   column-gap: clamp(20px, 2.5vw, 34px);
 }
 
-.card-slot-12 .zine-card.has-plate .card-folio {
+.card-slot-12 .zine-card.has-plate {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.card-slot-9 .zine-card.has-plate,
+.card-slot-8 .zine-card.has-plate {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.card-slot-12 .zine-card.has-plate .card-folio,
+.card-slot-9 .zine-card.has-plate .card-folio,
+.card-slot-8 .zine-card.has-plate .card-folio {
   grid-column: 1 / -1;
 }
 
-.card-slot-12 .zine-card.has-plate .card-plate {
+.card-slot-12 .zine-card.has-plate .card-plate,
+.card-slot-9 .zine-card.has-plate .card-plate,
+.card-slot-8 .zine-card.has-plate .card-plate {
   grid-column: 1;
   grid-row: 2 / 4;
   margin-top: 16px;
+  align-self: center;
 }
 
-.card-slot-12 .zine-card.has-plate .card-body {
+.card-slot-12 .zine-card.has-plate .card-body,
+.card-slot-9 .zine-card.has-plate .card-body,
+.card-slot-8 .zine-card.has-plate .card-body {
   grid-column: 2;
   grid-row: 2;
   align-self: center;
 }
 
-.card-slot-12 .zine-card.has-plate .card-footer {
+.card-slot-12 .zine-card.has-plate .card-footer,
+.card-slot-9 .zine-card.has-plate .card-footer,
+.card-slot-8 .zine-card.has-plate .card-footer {
   grid-column: 2;
   grid-row: 3;
 }
@@ -873,6 +930,15 @@ button {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--paper-alt);
+}
+
+.card-slot-12 .plate-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.card-slot-3 .plate-frame,
+.zine-card.priority-low .plate-frame {
+  aspect-ratio: 16 / 9;
 }
 
 .plate-frame img {
@@ -923,6 +989,11 @@ button {
   letter-spacing: -0.04em;
 }
 
+.card-slot-3 .typo-numeral {
+  font-size: clamp(2rem, 2.8vw, 2.8rem);
+  margin-bottom: 8px;
+}
+
 .card-title {
   font-family: var(--display);
   font-weight: 400;
@@ -932,9 +1003,29 @@ button {
   color: var(--ink);
 }
 
-.card-slot-8 .card-title,
 .card-slot-12 .card-title {
-  font-size: clamp(2.1rem, 3.2vw, 3rem);
+  font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+}
+
+.card-slot-9 .card-title,
+.card-slot-8 .card-title {
+  font-size: clamp(2.05rem, 3vw, 2.8rem);
+}
+
+.card-slot-6 .card-title {
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+}
+
+.card-slot-6 .zine-card.priority-hero .card-title {
+  font-size: clamp(1.95rem, 2.75vw, 2.6rem);
+}
+
+.card-slot-4 .card-title {
+  font-size: clamp(1.5rem, 2vw, 1.95rem);
+}
+
+.card-slot-3 .card-title {
+  font-size: clamp(1.25rem, 1.55vw, 1.6rem);
 }
 
 :root:lang(ja) .card-title {
@@ -944,9 +1035,29 @@ button {
   letter-spacing: 0;
 }
 
-:root:lang(ja) .card-slot-8 .card-title,
 :root:lang(ja) .card-slot-12 .card-title {
-  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+}
+
+:root:lang(ja) .card-slot-9 .card-title,
+:root:lang(ja) .card-slot-8 .card-title {
+  font-size: clamp(1.55rem, 2.2vw, 2.05rem);
+}
+
+:root:lang(ja) .card-slot-6 .card-title {
+  font-size: clamp(1.4rem, 1.9vw, 1.8rem);
+}
+
+:root:lang(ja) .card-slot-6 .zine-card.priority-hero .card-title {
+  font-size: clamp(1.5rem, 2.05vw, 1.92rem);
+}
+
+:root:lang(ja) .card-slot-4 .card-title {
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+}
+
+:root:lang(ja) .card-slot-3 .card-title {
+  font-size: clamp(1.08rem, 1.35vw, 1.3rem);
 }
 
 .card-role {
@@ -977,7 +1088,7 @@ button {
   flex-shrink: 0;
   background: #fff;
   border: 1px solid var(--rule-soft);
-  padding: 6px 10px;
+  padding: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -985,9 +1096,8 @@ button {
 
 .card-logo {
   display: block;
-  height: 46px;
-  width: auto;
-  max-width: 128px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
@@ -1002,10 +1112,25 @@ button {
   overflow: hidden;
 }
 
+.card-slot-12 .card-excerpt {
+  font-size: 1.03rem;
+  -webkit-line-clamp: 5;
+}
+
+.card-slot-9 .card-excerpt,
 .card-slot-8 .card-excerpt,
-.card-slot-12 .card-excerpt,
+.card-slot-6 .card-excerpt,
 .zine-card.is-typo .card-excerpt {
   -webkit-line-clamp: 4;
+}
+
+.card-slot-4 .card-excerpt {
+  -webkit-line-clamp: 3;
+}
+
+.card-slot-3 .card-excerpt {
+  font-size: 0.88rem;
+  -webkit-line-clamp: 2;
 }
 
 :root:lang(ja) .card-excerpt {
@@ -1037,6 +1162,12 @@ button {
 
 .card-ext-flag {
   color: var(--ink-muted);
+}
+
+.works-stage-footer {
+  margin-top: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -1657,7 +1788,7 @@ button {
   flex-shrink: 0;
   background: #fff;
   border: 1px solid var(--rule-soft);
-  padding: 8px 14px;
+  padding: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1665,9 +1796,8 @@ button {
 
 .dossier-logo {
   display: block;
-  height: 58px;
-  width: auto;
-  max-width: 168px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
 }
 
@@ -1957,13 +2087,17 @@ button {
   }
 
   .card-slot-12,
+  .card-slot-9,
   .card-slot-8,
   .card-slot-6,
-  .card-slot-4 {
+  .card-slot-4,
+  .card-slot-3 {
     grid-column: span 1;
   }
 
-  .card-slot-12 {
+  .card-slot-12,
+  .card-slot-9,
+  .card-slot-8 {
     grid-column: span 2;
   }
 
@@ -2075,15 +2209,47 @@ button {
   }
 
   .card-slot-12,
+  .card-slot-9,
   .card-slot-8,
   .card-slot-6,
-  .card-slot-4 {
+  .card-slot-4,
+  .card-slot-3 {
     grid-column: span 1;
   }
 
-  .card-slot-12 .zine-card.has-plate {
+  .card-slot-12 .zine-card.has-plate,
+  .card-slot-9 .zine-card.has-plate,
+  .card-slot-8 .zine-card.has-plate {
     display: flex;
     flex-direction: column;
+  }
+
+  .zine-card.priority-hero .card-title {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+  }
+
+  :root:lang(ja) .zine-card.priority-hero .card-title {
+    font-size: clamp(1.55rem, 5.2vw, 1.9rem);
+  }
+
+  .zine-card.priority-hero .card-excerpt {
+    -webkit-line-clamp: 4;
+  }
+
+  .zine-card.priority-low {
+    padding: 13px 14px;
+  }
+
+  .zine-card.priority-low .card-title {
+    font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  }
+
+  :root:lang(ja) .zine-card.priority-low .card-title {
+    font-size: clamp(1.08rem, 3.8vw, 1.25rem);
+  }
+
+  .zine-card.priority-low .card-excerpt {
+    -webkit-line-clamp: 2;
   }
 
   .index-head {
@@ -2153,8 +2319,8 @@ button {
   }
 
   .card-logo {
-    height: 38px;
-    max-width: 108px;
+    width: 40px;
+    height: 40px;
   }
 
   .dossier-header.has-logo {
@@ -2182,6 +2348,7 @@ button {
   .skip-link,
   .folio-bar,
   .desk-filters,
+  .works-stage-footer,
   .print-btn,
   .colophon-actions,
   .shortcuts-legend,
@@ -2225,14 +2392,18 @@ button {
   }
 
   .card-slot-12,
+  .card-slot-9,
   .card-slot-8,
   .card-slot-6,
-  .card-slot-4 {
+  .card-slot-4,
+  .card-slot-3 {
     grid-column: span 1 !important;
     break-inside: avoid;
   }
 
-  .card-slot-12 .zine-card.has-plate {
+  .card-slot-12 .zine-card.has-plate,
+  .card-slot-9 .zine-card.has-plate,
+  .card-slot-8 .zine-card.has-plate {
     display: flex !important;
     flex-direction: column !important;
   }

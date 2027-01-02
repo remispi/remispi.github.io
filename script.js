@@ -39,8 +39,10 @@ const ZINE_UI = {
     backToTop: "Back to top ↑",
     backStripLeft: "Rémi Paillaud-Iwabuchi · aka JustRemikun, remi.spi",
     entriesCount: (n) => (n === 1 ? "1 entry" : `${n} entries`),
+    showAllWorks: (n) => `Show all ${n} entries →`,
     filterAria: "Filter works by category",
     desks: {
+      featured: "Highlights",
       all: "All",
       experience: "Internships",
       software: "Software & AI",
@@ -92,8 +94,10 @@ const ZINE_UI = {
     backToTop: "Haut de page ↑",
     backStripLeft: "Rémi Paillaud-Iwabuchi · alias JustRemikun, remi.spi",
     entriesCount: (n) => (n === 1 ? "1 entrée" : `${n} entrées`),
+    showAllWorks: (n) => `Voir les ${n} entrées →`,
     filterAria: "Filtrer les projets par rubrique",
     desks: {
+      featured: "Sélection",
       all: "Tout",
       experience: "Stages",
       software: "Logiciels & IA",
@@ -145,8 +149,10 @@ const ZINE_UI = {
     backToTop: "先頭へ戻る ↑",
     backStripLeft: "岩渕怜深（Rémi Paillaud-Iwabuchi）",
     entriesCount: (n) => `${n}件`,
+    showAllWorks: (n) => `全${n}件を表示 →`,
     filterAria: "カテゴリで絞り込み",
     desks: {
+      featured: "主な作品",
       all: "すべて",
       experience: "インターン",
       software: "ソフト・AI",
@@ -179,11 +185,11 @@ const ZINE_UI = {
   },
 };
 
-const DESK_ORDER = ["all", "experience", "software", "creative", "hardware"];
+const DESK_ORDER = ["featured", "all", "experience", "software", "creative", "hardware"];
 
 let lang = initialLanguage();
 let viewMode = initialViewMode();
-let activeDesk = "all";
+let activeDesk = "featured";
 let currentTickerIndex = 0;
 let tickerTimer = null;
 
@@ -291,12 +297,63 @@ function contactLink(key, label, className = "") {
 
 /* ---------- Project Numbering & Desk Classification ---------- */
 
+const DEFAULT_PRIORITY = 5;
+const HIGH_IMPACT_PRIORITY = 8;
+
+function isHighImpact(row) {
+  return row.priority >= HIGH_IMPACT_PRIORITY;
+}
+
+function projectPriority(project) {
+  const raw = Number(project.priority);
+  if (!Number.isFinite(raw)) return DEFAULT_PRIORITY;
+  return Math.min(10, Math.max(1, Math.round(raw)));
+}
+
+function priorityTier(priority) {
+  if (priority >= 9) return "hero";
+  if (priority >= 7) return "high";
+  if (priority >= 4) return "mid";
+  return "low";
+}
+
+function chronoKey(project) {
+  const displayYear = project.year ?? "";
+  const ongoing = displayYear.endsWith("/");
+  const source = project.timelineDate || displayYear;
+  const [fromStr = "", toStr] = source.split("/");
+  const parsePart = (str, isEnd) => {
+    if (!str) return 0;
+    const [y, m] = str.split("-").map(Number);
+    if (!Number.isFinite(y)) return 0;
+    return y * 100 + (Number.isFinite(m) ? m : isEnd ? 12 : 1);
+  };
+  const start = parsePart(fromStr, false);
+  const end = ongoing
+    ? Infinity
+    : toStr
+      ? parsePart(toStr, true)
+      : parsePart(fromStr, true);
+  return { end, start };
+}
+
+function compareChrono(a, b) {
+  const ka = chronoKey(a);
+  const kb = chronoKey(b);
+  if (kb.end !== ka.end) return kb.end - ka.end;
+  if (kb.start !== ka.start) return kb.start - ka.start;
+  return 0;
+}
+
 function rowData() {
-  return PROJECTS.map((project, i) => ({
-    ...project,
-    number: PROJECTS.length - i,
-    desk: classifyProject(project),
-  }));
+  return [...PROJECTS]
+    .sort(compareChrono)
+    .map((project, i, arr) => ({
+      ...project,
+      priority: projectPriority(project),
+      number: arr.length - i,
+      desk: classifyProject(project),
+    }));
 }
 
 /* Filter of each project "category" in projects.js; any other category goes in "software". */
@@ -306,6 +363,11 @@ const classifyProject = (project) => CATEGORY_DESK[project.category] ?? "softwar
 function filteredRows() {
   const all = rowData();
   if (activeDesk === "all") return all;
+  if (activeDesk === "featured") {
+    const featured = all.filter(isHighImpact);
+    const pool = featured.length ? featured : all;
+    return [...pool].sort((a, b) => b.priority - a.priority);
+  }
   return all.filter((row) => row.desk === activeDesk);
 }
 
@@ -313,73 +375,128 @@ function padNum(n) {
   return String(n).padStart(2, "0");
 }
 
-/* Compute balanced 12-column spans with zero orphan gaps on desktop */
-function computeSpans(rows) {
-  const spans = new Array(rows.length).fill(6);
-  let i = 0;
-  let pattern = 0;
+const IDEAL_SPAN = {
+  10: 12,
+  9: 8.2,
+  8: 6.4,
+  7: 5.2,
+  6: 4.4,
+  5: 4.0,
+  4: 3.6,
+  3: 3.1,
+  2: 2.8,
+  1: 2.4,
+};
 
-  while (i < rows.length) {
-    const rem = rows.length - i;
-    if (rem === 1) {
-      spans[i] = 12;
-      i += 1;
-    } else if (rem === 2) {
-      const firstImg = Boolean(rows[i].images?.length);
-      const secondImg = Boolean(rows[i + 1].images?.length);
-      if (firstImg && !secondImg && i === 0) {
-        spans[i] = 8;
-        spans[i + 1] = 4;
-      } else if (!firstImg && secondImg && i === 0) {
-        spans[i] = 4;
-        spans[i + 1] = 8;
-      } else {
-        spans[i] = 6;
-        spans[i + 1] = 6;
-      }
-      i += 2;
-    } else if (rem === 3) {
-      spans[i] = 4;
-      spans[i + 1] = 4;
-      spans[i + 2] = 4;
-      i += 3;
-    } else if (rem === 4) {
-      spans[i] = 6;
-      spans[i + 1] = 6;
-      spans[i + 2] = 6;
-      spans[i + 3] = 6;
-      i += 4;
-    } else {
-      const mod = pattern % 4;
-      if (mod === 0) {
-        const aHas = Boolean(rows[i].images?.length);
-        const bHas = Boolean(rows[i + 1].images?.length);
-        if (!aHas && bHas) {
-          spans[i] = 4;
-          spans[i + 1] = 8;
-        } else {
-          spans[i] = 8;
-          spans[i + 1] = 4;
+const ROW_TEMPLATES = [
+  [12],
+  [9, 3],
+  [8, 4],
+  [6, 6],
+  [6, 3, 3],
+  [4, 4, 4],
+  [3, 3, 3, 3],
+];
+
+const FREE_ROW_TEMPLATES = [
+  [12],
+  [9, 3],
+  [3, 9],
+  [8, 4],
+  [4, 8],
+  [6, 6],
+  [6, 3, 3],
+  [3, 6, 3],
+  [3, 3, 6],
+  [4, 4, 4],
+  [3, 3, 3, 3],
+];
+
+/* Compute 12-column spans driven by priority score with zero orphan gaps */
+function computeSpans(rows, { monotonic = true } = {}) {
+  const n = rows.length;
+  if (!n) return [];
+
+  const templates = monotonic ? ROW_TEMPLATES : FREE_ROW_TEMPLATES;
+  const dp = Array.from({ length: n + 1 }, () => new Map());
+  dp[0].set(12, { cost: 0, prev: null, tpl: null, from: 0 });
+
+  for (let i = 0; i < n; i += 1) {
+    for (const [lastSpan, state] of dp[i].entries()) {
+      for (const tpl of templates) {
+        const k = tpl.length;
+        if (i + k > n || (monotonic && tpl[0] > lastSpan)) continue;
+
+        // Enforce within-row priority ordering (higher priority never narrower than lower)
+        let violatesOrder = false;
+        for (let a = 0; a < k && !violatesOrder; a += 1) {
+          for (let b = a + 1; b < k; b += 1) {
+            const pa = rows[i + a].priority;
+            const pb = rows[i + b].priority;
+            if ((pa > pb && tpl[a] < tpl[b]) || (pa < pb && tpl[a] > tpl[b])) {
+              violatesOrder = true;
+              break;
+            }
+          }
         }
-        i += 2;
-      } else if (mod === 1) {
-        spans[i] = 4;
-        spans[i + 1] = 4;
-        spans[i + 2] = 4;
-        i += 3;
-      } else if (mod === 2) {
-        spans[i] = 6;
-        spans[i + 1] = 6;
-        i += 2;
-      } else {
-        spans[i] = 4;
-        spans[i + 1] = 8;
-        i += 2;
+        if (violatesOrder) continue;
+
+        let cost = state.cost;
+        for (let j = 0; j < k; j += 1) {
+          const diff = tpl[j] - IDEAL_SPAN[rows[i + j].priority];
+          cost += diff * diff;
+        }
+
+        // Keep equal-priority items in the same row at the same width when possible
+        for (let a = 0; a < k; a += 1) {
+          for (let b = a + 1; b < k; b += 1) {
+            if (rows[i + a].priority === rows[i + b].priority && tpl[a] !== tpl[b]) {
+              cost += 12;
+            }
+          }
+        }
+        if (monotonic && i > 0 && rows[i].priority === rows[i - 1].priority && tpl[0] !== lastSpan) {
+          cost += 1.5;
+        }
+
+        // Slight preference for giving the wider slot to a project with imagery
+        if (k === 2 && tpl[0] !== tpl[1]) {
+          const wideIdx = tpl[0] > tpl[1] ? 0 : 1;
+          const narrowIdx = 1 - wideIdx;
+          if (rows[i + wideIdx].images?.length && !rows[i + narrowIdx].images?.length) {
+            cost -= 0.2;
+          }
+        }
+
+        const nextKey = monotonic ? tpl[k - 1] : 0;
+        const existing = dp[i + k].get(nextKey);
+        if (!existing || cost < existing.cost) {
+          dp[i + k].set(nextKey, { cost, prev: lastSpan, tpl, from: i });
+        }
       }
-      pattern += 1;
     }
   }
-  return spans;
+
+  let bestKey = null;
+  let bestCost = Infinity;
+  for (const [key, state] of dp[n].entries()) {
+    if (state.cost < bestCost) {
+      bestCost = state.cost;
+      bestKey = key;
+    }
+  }
+
+  const pickedRows = [];
+  let cur = n;
+  let curKey = bestKey;
+  while (cur > 0) {
+    const state = dp[cur].get(curKey);
+    pickedRows.push(state.tpl);
+    cur = state.from;
+    curKey = state.prev;
+  }
+  pickedRows.reverse();
+  return pickedRows.flat();
 }
 
 /* ---------- Rendering: Header & Chrome ---------- */
@@ -473,7 +590,12 @@ function renderWorksControls() {
   filters.setAttribute("aria-label", ui.filterAria);
   filters.replaceChildren(
     ...DESK_ORDER.map((desk) => {
-      const count = desk === "all" ? all.length : all.filter((r) => r.desk === desk).length;
+      const count =
+        desk === "all"
+          ? all.length
+          : desk === "featured"
+            ? (all.filter(isHighImpact).length || all.length)
+            : all.filter((r) => r.desk === desk).length;
       const btn = el(
         "button",
         "filter-tab",
@@ -494,7 +616,7 @@ function buildZineCard(row, span) {
   const isDispatch = Boolean(row.role);
   const isTypo = !hasImages && !isDispatch;
 
-  const classes = ["zine-card"];
+  const classes = ["zine-card", `priority-${priorityTier(row.priority)}`];
   if (hasImages) classes.push("has-plate");
   if (isDispatch) classes.push("is-dispatch");
   if (isTypo) classes.push("is-typo");
@@ -503,6 +625,7 @@ function buildZineCard(row, span) {
   const card = el("a", classes.join(" "));
   card.href = `#${row.id}`;
   card.dataset.id = row.id;
+  card.dataset.priority = String(row.priority);
 
   const folio = el(
     "div",
@@ -628,16 +751,23 @@ function renderWorksStage() {
 
   if (viewMode === "index") {
     stage.replaceChildren(buildIndexTable(rows));
-    return;
+  } else {
+    const spans = computeSpans(rows, { monotonic: activeDesk === "featured" });
+    const grid = el(
+      "div",
+      "zine-grid",
+      ...rows.map((row, idx) => buildZineCard(row, spans[idx]))
+    );
+    stage.replaceChildren(grid);
   }
 
-  const spans = computeSpans(rows);
-  const grid = el(
-    "div",
-    "zine-grid",
-    ...rows.map((row, idx) => buildZineCard(row, spans[idx]))
-  );
-  stage.replaceChildren(grid);
+  const allCount = rowData().length;
+  if (activeDesk === "featured" && rows.length < allCount) {
+    const moreBtn = el("button", "action-btn works-show-all-btn", ui.showAllWorks(allCount));
+    moreBtn.type = "button";
+    moreBtn.addEventListener("click", () => chooseDesk("all"));
+    stage.append(el("div", "works-stage-footer", moreBtn));
+  }
 }
 
 /* ---------- Rendering: Spread 02 Practice & Specimen ---------- */

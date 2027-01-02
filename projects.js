@@ -4,7 +4,7 @@
 
   To add a project:
     1. Put its pictures, if any, in the images folder.
-    2. Copy the block below to where it should appear (first = top of the page) and fill it in.
+    2. Copy the block below anywhere in PROJECTS and fill it in. Highlights sort by priority; All and category views sort chronologically (newest first), with ties following their order here.
 
   {
     id: "my-project",
@@ -12,6 +12,7 @@
     type: { en: "Web app", fr: "Appli web", ja: "Webアプリ" },
     year: "2027-01",
     category: "software",
+    priority: 5,
     link: "",
     description: { en: "...", fr: "...", ja: "..." },
     images: [
@@ -31,6 +32,7 @@
   description   { en, fr, ja }
 
   Optional:
+  priority      1 to 10 (10 = highest, default 5); higher scores get bigger cards everywhere, and 8–10 appear in the default Highlights view (sorted by priority)
   images        as above; the first one is the cover
   logo          { src: "images/...", alt: { en, fr, ja } }, company logo for internships
   list          { en: ["..."], fr: ["..."], ja: ["..."] }, shown as a list of highlights
@@ -46,9 +48,10 @@ const PROJECTS = [
     type: { en: "Internship", fr: "Stage", ja: "インターン" },
     year: "2026-04/2026-07",
     category: "internship",
+    priority: 10,
     link: "",
     logo: {
-      src: "images/logo-ministry-of-justice.svg",
+      src: "images/logo-ministry-of-justice.png",
       alt: { en: "French Ministry of Justice logo", fr: "Logo du Ministère de la Justice", ja: "フランス司法省のロゴ" },
     },
     description: {
@@ -64,6 +67,7 @@ const PROJECTS = [
     year: "2027",
     timelineDate: "2027-01/2027-01",
     category: "software",
+    priority: 7,
     link: "",
     description: {
       en: "A lightweight Windows virtual webcam built for streaming with OBS, Discord and video calls. It runs a zero-drop pipeline with asynchronous YuNet face tracking, head-tracked cat ears, face-only skin smoothing and subtle sparkles, exposed as a native DirectShow camera device. Built with C++20, OpenCV, DirectX 11 and Dear ImGui.",
@@ -78,6 +82,7 @@ const PROJECTS = [
     year: "2027",
     timelineDate: "2027-01/2027-01",
     category: "software",
+    priority: 3,
     link: "",
     description: {
       en: "A browser tool that renders Twitch-style chat messages as high-resolution PNGs for video editing and thumbnails. Customise usernames, colours, timestamps, badges and emotes, choose a dark, light or transparent background, and export at up to 4x scale completely offline. Built with JavaScript and HTML Canvas.",
@@ -92,6 +97,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-12/2026-12",
     category: "software",
+    priority: 10,
     link: "",
     description: {
       en: "A studio for people who build fictional worlds. Generate or paint an Earth-sized planet, zoom from the globe down to a county, give it two thousand years of history, and write your story beside it. Everything stays on your computer. Built with Rust, Tauri and React.",
@@ -111,6 +117,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-12/2026-12",
     category: "software",
+    priority: 6,
     link: "",
     description: {
       en: "A local music-production study tool to break down songs I own, analyse structure, drums, harmony, melody and aligned lyrics, index a personal sample library, and rebuild parts by ear. First built as a local Python and TypeScript app, with a native Windows rewrite in Rust. Built with Python, TypeScript and Rust.",
@@ -125,6 +132,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-10/2026-12",
     category: "software",
+    priority: 9,
     link: "",
     description: {
       en: "A stats site for Teamfight Tactics. It analyses 340,000 ranked games from 15 servers to show which strategies win, with personal pages to track your own progress. Built with Next.js, TypeScript and SQL.",
@@ -143,6 +151,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 8,
     link: "",
     description: {
       en: "An offline AI video editor for streamers. It finds the best moments of a stream and turns them into captioned vertical and horizontal clips, using speech recognition and three local language models. Built with Python, React and Electron.",
@@ -160,6 +169,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 6,
     link: "https://github.com/remispi/stream-logs-stable",
     description: {
       en: "A Windows app that turns a long stream VOD into a short, timestamped log of what happened, readable at about a minute per hour of stream. It detects TFT games, laughter, loud moments, chat spikes and topics using local models, and can align two co-stream VODs by their shared audio. Built with Python, Electron and TypeScript.",
@@ -174,6 +184,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 8,
     link: "",
     description: {
       en: "A personal AI workbench where several language models, cloud or local, work as a team: a main assistant, a council that proposes answers and an anonymous jury that ranks them. Built with TypeScript, Electron and React.",
@@ -191,6 +202,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 7,
     link: "",
     description: {
       en: "A Windows app to write, compile and preview LaTeX fully offline, with local AI models that suggest rewrites and fix compile errors. Built with TypeScript, Electron and CodeMirror.",
@@ -209,6 +221,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 7,
     link: "",
     description: {
       en: "An app to lay out your life, or any history, on a zoomable timeline with photos and chapters, then export it as a poster or phone story. Built with JavaScript, HTML Canvas and Electron.",
@@ -227,6 +240,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-11/2026-12",
     category: "software",
+    priority: 5,
     link: "",
     description: {
       en: "A group project at ECE Paris: what makes a player win at Teamfight Tactics? I collected 4,182 high-level ranked games and worked on the models with a teammate. The best one is off by 1.0 place out of 8 on average. Built with Python and scikit-learn.",
@@ -245,6 +259,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-12/2026-12",
     category: "software",
+    priority: 6,
     link: "https://github.com/remispi/CrueProtect",
     description: {
       en: "A flood-prevention prototype for the Omnes Education and GEOMINNOV hackathon. The map scores the flood risk of 2,504 apartment buildings west of Paris from public data, estimates the damage and recommends prevention work. Built with Python, FastAPI and React.",
@@ -261,6 +276,7 @@ const PROJECTS = [
     type: "Twitch / YouTube",
     year: "2021-07/",
     category: "content",
+    priority: 9,
     major: true,
     link: "https://www.twitch.tv/justremikun",
     description: {
@@ -281,6 +297,7 @@ const PROJECTS = [
     type: { en: "Esports", fr: "E-sport", ja: "eスポーツ" },
     year: "2024-05/2026-12",
     category: "tft",
+    priority: 9,
     major: true,
     link: "",
     description: {
@@ -350,6 +367,7 @@ const PROJECTS = [
     year: "2026",
     timelineDate: "2026-05/",
     category: "content",
+    priority: 3,
     link: "",
     description: {
       en: "A fantasy novel in progress, written in English. At seventeen, Cael, the unwanted fifth son of a frontier lord, is sent away with a sword, a gift for working metal and a few loyal companions. He also carries a sealed letter from his late mother and a crest that no one can read. Four chapters so far, about 27,800 words.",
@@ -364,6 +382,7 @@ const PROJECTS = [
     year: "2024/2026",
     timelineDate: "2024-09/2026-12",
     category: "software",
+    priority: 8,
     link: "https://github.com/remispi/pokerRL",
     description: {
       en: "It started as an online reinforcement learning group with members in Japan and Korea, where I led weekly sessions on Sutton and Barto's textbook and recent papers. I then built a Texas hold'em agent that learns by playing against itself on 4,096 tables at once, with a local page to play against it. Built with Python and PyTorch.",
@@ -380,6 +399,7 @@ const PROJECTS = [
     type: { en: "YouTube vlog", fr: "Vlog YouTube", ja: "YouTube Vlog" },
     year: "2020-04/2023-01",
     category: "content",
+    priority: 6,
     link: "https://www.youtube.com/@remikun",
     description: {
       en: "My Japanese IRL channel: vlogs about everyday student life in London and Paris, from after-class routines at Imperial College and exam season to market cooking and thrift shopping. I also tried to walk 100 km: my legs gave up at 70 km.",
@@ -387,12 +407,12 @@ const PROJECTS = [
       ja: "大学生の日常をお届けする、日本語の実写チャンネルです。Imperial College Londonでの放課後や試験前の様子から、パリのマルシェでの買い物と料理、古着屋巡りまで、ロンドンとパリでの暮らしを紹介しています。100kmウォークにも挑戦しましたが、70km地点で足が限界を迎えました。",
     },
     images: [
+      { src: "images/remi-kun-6.webp", alt: { en: "Video thumbnail: trying to walk a 100 km marathon in Paris", fr: "Miniature de vidéo : tentative de marche de 100 km à Paris", ja: "動画サムネイル「100kmマラソンに挑戦する大学生」" } },
       { src: "images/remi-kun-1.webp", alt: { en: "Video thumbnail about skincare for men", fr: "Miniature de vidéo sur les soins de la peau pour hommes", ja: "動画サムネイル「男子のSkincare」" } },
       { src: "images/remi-kun-2.webp", alt: { en: "Video thumbnail: first sunrise of 2022 over Paris", fr: "Miniature de vidéo : premier lever de soleil de 2022 sur Paris", ja: "動画サムネイル「パリ 初日の出」" } },
       { src: "images/remi-kun-3.webp", alt: { en: "Video thumbnail about student life at home", fr: "Miniature de vidéo sur la vie étudiante à la maison", ja: "自宅での大学生活を紹介する動画のサムネイル" } },
       { src: "images/remi-kun-4.webp", alt: { en: "Video thumbnail about cooking ratatouille", fr: "Miniature de vidéo sur la préparation d'une ratatouille", ja: "動画サムネイル「ラタトゥイユ作ってみた」" } },
       { src: "images/remi-kun-5.webp", alt: { en: "Video thumbnail about Saint-Germain-en-Laye and Louis XIV", fr: "Miniature de vidéo sur Saint-Germain-en-Laye et Louis XIV", ja: "サン＝ジェルマン＝アン＝レーとルイ14世についての動画のサムネイル" } },
-      { src: "images/remi-kun-6.webp", alt: { en: "Video thumbnail: trying to walk a 100 km marathon in Paris", fr: "Miniature de vidéo : tentative de marche de 100 km à Paris", ja: "動画サムネイル「100kmマラソンに挑戦する大学生」" } },
     ],
   },
   {
@@ -402,6 +422,7 @@ const PROJECTS = [
     type: { en: "Internship", fr: "Stage", ja: "インターン" },
     year: "2022-06/2022-09",
     category: "internship",
+    priority: 10,
     link: "",
     logo: {
       src: "images/logo-omron-sinic-x.png",
@@ -423,6 +444,7 @@ const PROJECTS = [
     year: "2021",
     timelineDate: "2021-05/2021-06",
     category: "hardware",
+    priority: 3,
     link: "",
     description: {
       en: "A team project in London. I led the control subsystem, working with C++, PID control, Arduino/ESP32 and MongoDB.",
@@ -436,6 +458,7 @@ const PROJECTS = [
     type: { en: "Hardware", fr: "Matériel", ja: "ハードウェア" },
     year: "2020",
     category: "hardware",
+    priority: 3,
     link: "",
     description: {
       en: "A team project in London, from concept to delivery. As project lead, I coordinated the text recognition, mechanical design and system integration, using Python, SolidWorks and Raspberry Pi.",

@@ -362,8 +362,8 @@ h1.brand-name { line-height: 1.2; margin: 0; }
 .pics.two { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .pics button, .story .shot { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r-control); cursor: zoom-in; }
 .pics img { display: block; width: 100%; height: auto; border-radius: var(--r-control); background: var(--panel-3); }
-.event-logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 10px 0 4px; width: fit-content; }
-.event-logo img { display: block; height: 44px; width: auto; max-width: 150px; object-fit: contain; }
+.event-logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; padding: 5px; margin: 10px 0 4px; width: fit-content; }
+.event-logo img { display: block; width: 48px; height: 48px; object-fit: contain; }
 .story .shot img { display: block; }
 .todo { color: var(--bad); font-weight: 600; }
 .lightbox figure { margin: 0; }
